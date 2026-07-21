@@ -1,0 +1,1546 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>KMEFIC — Kuwait Middle East Financial Investment Company</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700;800&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --navy:#1c1150;
+    --navy-dark:#120a38;
+    --navy-deep:#0a0522;
+    --gold:#ff5d73;
+    --gold-light:#ffb238;
+    --gold-soft:rgba(255,93,115,.16);
+    --violet:#8b5cf6;
+    --cream:#faf7ff;
+    --text:#221a3d;
+    --muted:#6d6690;
+    --grad:linear-gradient(120deg,#ff5d73,#ffb238);
+    --ease:cubic-bezier(.22,1,.36,1);
+  }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  html{scroll-behavior:smooth;}
+  body{font-family:'Inter',Arial,sans-serif;color:var(--text);background:var(--cream);line-height:1.6;overflow-x:hidden;}
+  body.lang-ar{font-family:'Tajawal','Inter',Arial,sans-serif;}
+  h1,h2,h3,.brandfont{font-family:'Playfair Display',Georgia,serif;}
+  body.lang-ar h1, body.lang-ar h2, body.lang-ar h3{font-family:'Tajawal','Playfair Display',serif;}
+  a{text-decoration:none;color:inherit;}
+  ul{list-style:none;}
+  img{max-width:100%;display:block;}
+  .container{max-width:1200px;margin:0 auto;padding:0 24px;}
+  ::selection{background:var(--gold);color:var(--navy-dark);}
+  button{font-family:inherit;cursor:pointer;}
+  [dir="rtl"] .service:nth-child(even){flex-direction:row;}
+  [dir="rtl"] .service:nth-child(odd){flex-direction:row-reverse;}
+  [dir="rtl"] .readmore .arrow, [dir="rtl"] .svc-card a span{display:inline-block;transform:scaleX(-1);}
+  [dir="rtl"] .dropdown .sub{border-left:none;border-right:2px solid rgba(201,162,75,.3);margin:0 22px 8px 0;padding-left:0;padding-right:14px;}
+
+  /* Preloader */
+  #preloader{position:fixed;inset:0;background:var(--navy-deep);z-index:9999;display:flex;align-items:center;justify-content:center;transition:opacity .6s var(--ease), visibility .6s var(--ease);}
+  #preloader.done{opacity:0;visibility:hidden;}
+  .pl-mark{width:60px;height:60px;border:2px solid rgba(201,162,75,.25);border-top-color:var(--gold);border-radius:50%;animation:spin 1s linear infinite;}
+  @keyframes spin{to{transform:rotate(360deg);}}
+
+  ::-webkit-scrollbar{width:9px;}
+  ::-webkit-scrollbar-track{background:var(--cream);}
+  ::-webkit-scrollbar-thumb{background:var(--gold);border-radius:6px;}
+
+  #progress{position:fixed;top:0;left:0;height:3px;background:linear-gradient(90deg,var(--gold),var(--gold-light));z-index:1200;width:0%;transition:width .1s linear;}
+
+  .topbar{background:var(--navy-dark);color:var(--gold-light);font-size:12.5px;letter-spacing:.3px;overflow:hidden;}
+  .topbar .container{display:flex;justify-content:space-between;align-items:center;height:34px;}
+  .topbar a, .topbar button{margin-left:16px;color:var(--gold-light);position:relative;background:none;border:none;font-size:12.5px;letter-spacing:.3px;font-family:inherit;}
+  .topbar a::after, .topbar button::after{content:"";position:absolute;left:0;bottom:-2px;width:0;height:1px;background:var(--gold-light);transition:width .3s var(--ease);}
+  .topbar a:hover::after, .topbar button:hover::after{width:100%;}
+
+  header{background:rgba(11,31,58,.95);backdrop-filter:blur(10px);position:sticky;top:0;z-index:1000;box-shadow:0 1px 0 rgba(201,162,75,.15);transition:box-shadow .35s var(--ease);}
+  header.shrink{box-shadow:0 8px 24px rgba(0,0,0,.25);}
+  .navwrap{display:flex;align-items:center;justify-content:space-between;height:78px;transition:height .35s var(--ease);}
+  header.shrink .navwrap{height:60px;}
+  .logo{display:flex;align-items:center;gap:12px;color:#fff;position:relative;animation:logoIntro .8s var(--ease) .1s both;}
+  @keyframes logoIntro{from{opacity:0;transform:translateY(-8px) scale(.94);}to{opacity:1;transform:translateY(0) scale(1);}}
+  .logo .mark{width:42px;height:42px;border:1.5px solid var(--gold);border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:bold;color:var(--gold);font-size:14px;position:relative;transition:.4s var(--ease);overflow:hidden;}
+  .logo .mark::before{content:"";position:absolute;inset:-5px;border:1px solid rgba(201,162,75,.25);border-radius:50%;animation:ring 6s linear infinite;}
+  .logo .mark::after{content:"";position:absolute;top:0;left:-60%;width:40%;height:100%;background:linear-gradient(115deg,transparent,rgba(255,255,255,.55),transparent);animation:shimmer 4.5s ease-in-out infinite;z-index:2;}
+  .logo .mark img{width:100%;height:100%;object-fit:cover;object-position:top center;border-radius:50%;background:#fff;}
+  @keyframes shimmer{0%{left:-60%;}45%{left:130%;}100%{left:130%;}}
+  @keyframes ring{0%{transform:rotate(0deg);opacity:.5;}100%{transform:rotate(360deg);opacity:.5;}}
+  .logo:hover .mark{transform:scale(1.05);}
+  .logo .name{font-size:19px;letter-spacing:1.5px;font-weight:600;font-family:'Playfair Display',serif;}
+  .logo .name span{color:var(--gold);}
+
+  nav.mainnav > ul{display:flex;}
+  nav.mainnav > ul > li{position:relative;}
+  nav.mainnav > ul > li > a{display:block;padding:28px 15px;color:#dfdac8;font-size:13px;font-weight:600;letter-spacing:.5px;text-transform:uppercase;position:relative;transition:color .3s, padding .35s var(--ease);}
+  header.shrink nav.mainnav > ul > li > a{padding:20px 15px;}
+  nav.mainnav > ul > li > a::after{content:"";position:absolute;left:15px;right:15px;bottom:22px;height:2px;background:var(--gold);transform:scaleX(0);transform-origin:left;transition:transform .35s var(--ease);}
+  nav.mainnav > ul > li:hover > a::after{transform:scaleX(1);}
+  nav.mainnav > ul > li:hover > a{color:var(--gold-light);}
+  .dropdown{position:absolute;top:100%;left:0;background:#0e2544;min-width:240px;padding:10px 0;box-shadow:0 20px 40px rgba(0,0,0,.35);opacity:0;visibility:hidden;transform:translateY(10px);transition:opacity .3s var(--ease), transform .3s var(--ease), visibility .3s;border-top:2px solid var(--gold);max-height:70vh;overflow-y:auto;}
+  nav.mainnav > ul > li:hover .dropdown{opacity:1;visibility:visible;transform:translateY(0);}
+  .dropdown li a{display:block;padding:10px 20px;font-size:12.5px;font-weight:400;text-transform:none;color:#c7d1e0;letter-spacing:0;transition:.25s;position:relative;}
+  .dropdown li a:hover{background:var(--navy-dark);color:var(--gold-light);padding-left:26px;}
+  [dir="rtl"] .dropdown li a:hover{padding-left:20px;padding-right:26px;}
+  .dropdown .sub{padding-left:14px;border-left:2px solid rgba(201,162,75,.25);margin:0 0 6px 20px;}
+  .dropdown .sub li a{padding:7px 10px;font-size:11.5px;color:#98a5b8;}
+  .cta-btn{background:var(--grad);color:#fff!important;padding:11px 20px!important;border-radius:999px;font-weight:700!important;position:relative;overflow:hidden;font-size:12px!important;transition:transform .3s var(--ease), box-shadow .3s;}
+  .cta-btn:hover{transform:translateY(-2px);box-shadow:0 10px 24px rgba(255,93,115,.35);}
+
+  .burger{display:none;flex-direction:column;gap:5px;cursor:pointer;z-index:1100;background:none;border:none;padding:8px;}
+  .burger span{width:24px;height:2px;background:var(--gold-light);transition:.35s var(--ease);}
+  .burger.open span:nth-child(1){transform:translateY(7px) rotate(45deg);}
+  .burger.open span:nth-child(2){opacity:0;}
+  .burger.open span:nth-child(3){transform:translateY(-7px) rotate(-45deg);}
+
+  .hero{background:linear-gradient(160deg, var(--navy) 0%, var(--navy-dark) 65%, var(--navy-deep) 100%);color:#fff;padding:88px 0 66px;position:relative;overflow:hidden;}
+  .hero::after{content:"";position:absolute;left:0;right:0;bottom:0;height:5px;background:var(--grad);opacity:.9;z-index:3;}
+  .hero .cover-photo{position:absolute;inset:0;z-index:0;overflow:hidden;}
+  .hero .cover-photo img{width:100%;height:100%;object-fit:cover;opacity:.30;animation:coverpan 36s ease-in-out infinite alternate;}
+  @keyframes coverpan{0%{transform:scale(1.05) translate(0,0);}100%{transform:scale(1.18) translate(-2%,-1.5%);}}
+  .hero .cover-photo::after{content:"";position:absolute;inset:0;background:linear-gradient(160deg, var(--navy) 12%, rgba(18,10,36,.88) 55%, var(--navy-deep) 100%);}
+  .logo-spark{display:inline-block;color:var(--gold-light);font-size:15px;line-height:1;margin-right:2px;animation:sparkle 2.4s ease-in-out infinite;}
+  @keyframes sparkle{0%,100%{opacity:.4;transform:scale(.7) rotate(0deg);}50%{opacity:1;transform:scale(1.2) rotate(15deg);}}
+  .hero .orbit{position:absolute;border:1px solid rgba(255,93,115,.14);border-radius:50%;}
+  .hero .orbit.o1{width:420px;height:420px;right:-160px;top:-160px;}
+  .hero .orbit.o2{width:280px;height:280px;right:-70px;bottom:-140px;}
+  .hero .blob{position:absolute;border-radius:50%;filter:blur(70px);pointer-events:none;z-index:0;}
+  .hero .blob.b1{width:360px;height:360px;background:var(--gold);opacity:.32;top:-120px;right:8%;animation:blobmove 15s ease-in-out infinite;}
+  .hero .blob.b2{width:280px;height:280px;background:var(--violet);opacity:.35;bottom:-90px;left:4%;animation:blobmove 19s ease-in-out infinite reverse;}
+  .hero .blob.b3{width:200px;height:200px;background:var(--gold-light);opacity:.22;top:40%;left:38%;animation:blobmove 22s ease-in-out infinite;}
+  @keyframes blobmove{0%,100%{transform:translate(0,0) scale(1);}50%{transform:translate(34px,-24px) scale(1.18);}}
+  .particles span{position:absolute;width:2px;height:2px;background:var(--gold-light);border-radius:50%;opacity:.35;animation:rise linear infinite;}
+  @keyframes rise{0%{transform:translateY(0);opacity:0;}10%{opacity:.4;}90%{opacity:.2;}100%{transform:translateY(-500px);opacity:0;}}
+
+  .reveal{opacity:0;transform:translateY(28px);transition:opacity .8s var(--ease), transform .8s var(--ease);}
+  .reveal.in{opacity:1;transform:translateY(0);}
+  .reveal-l{opacity:0;transform:translateX(-30px);transition:opacity .8s var(--ease), transform .8s var(--ease);}
+  .reveal-l.in{opacity:1;transform:translateX(0);}
+  .reveal-r{opacity:0;transform:translateX(30px);transition:opacity .8s var(--ease), transform .8s var(--ease);}
+  .reveal-r.in{opacity:1;transform:translateX(0);}
+
+  .hero h1{font-size:38px;font-weight:600;max-width:660px;margin-bottom:16px;position:relative;z-index:2;line-height:1.25;}
+  .hero .kicker{color:var(--gold-light);font-size:12.5px;letter-spacing:2.5px;text-transform:uppercase;margin-bottom:18px;position:relative;z-index:2;display:inline-flex;align-items:center;gap:10px;}
+  .hero .kicker::before{content:"";width:24px;height:1px;background:var(--gold);display:inline-block;}
+  .hero p.sub{max-width:560px;color:#c3ccd8;font-size:15.5px;margin-bottom:10px;position:relative;z-index:2;}
+  .hero .asof{font-size:12px;color:#8ea0b8;margin-bottom:36px;position:relative;z-index:2;}
+
+  .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;position:relative;z-index:2;}
+  .stat{background:rgba(255,255,255,.03);border:1px solid rgba(201,162,75,.22);padding:24px 18px;text-align:center;transition:transform .4s var(--ease), background .4s, border-color .4s;}
+  .stat:hover{transform:translateY(-5px);background:rgba(201,162,75,.06);border-color:var(--gold);}
+  .stat .label{font-size:11.5px;letter-spacing:1px;color:var(--gold-light);text-transform:uppercase;margin-bottom:10px;}
+  .stat .value{font-size:28px;font-weight:800;font-variant-numeric:tabular-nums;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;}
+  .stat .footnote{font-size:10px;color:#6d7c92;margin-top:8px;letter-spacing:.3px;}
+
+  .help{background:#fff;margin-top:-40px;position:relative;z-index:5;border:1px solid #e3ddc9;box-shadow:0 18px 45px rgba(11,31,58,.12);}
+  .help .container{display:flex;flex-wrap:wrap;align-items:center;gap:18px;padding:24px;}
+  .help h3{font-size:15.5px;color:var(--navy);white-space:nowrap;font-family:'Inter';}
+  .help select, .help button{font-family:inherit;padding:12px 15px;border:1px solid #cfc9b3;background:#fbfaf6;font-size:13.5px;color:var(--text);border-radius:2px;transition:.25s;}
+  .help select{flex:1;min-width:180px;}
+  .help select:focus{outline:none;border-color:var(--gold);}
+  .help select.err{border-color:#c0392b;animation:shake .4s;}
+  @keyframes shake{0%,100%{transform:translateX(0);}25%{transform:translateX(-6px);}75%{transform:translateX(6px);}}
+  .help button{background:var(--grad);border:none;color:#fff;font-weight:700;letter-spacing:.5px;text-transform:uppercase;font-size:12.5px;padding:12px 28px;position:relative;overflow:hidden;border-radius:999px;transition:transform .3s var(--ease);}
+  .help button:hover{transform:translateY(-2px);}
+  .help-msg{width:100%;font-size:12px;color:#c0392b;display:none;}
+  .help-msg.show{display:block;}
+
+  .section{padding:84px 0;}
+  .section.compact{padding:60px 0;}
+  .section-title{font-family:'Inter';text-align:center;margin-bottom:52px;}
+  .section-title .kicker{color:var(--gold);letter-spacing:2.5px;font-size:11.5px;text-transform:uppercase;margin-bottom:10px;}
+  .section-title h2{font-size:30px;color:var(--navy);font-weight:600;}
+  .section-title .rule{width:50px;height:2px;background:var(--gold);margin:16px auto 0;}
+  .section-title p.lead{max-width:620px;margin:16px auto 0;color:var(--muted);font-size:14.5px;}
+
+  .service{display:flex;align-items:center;gap:56px;margin-bottom:88px;}
+  .service:last-child{margin-bottom:0;}
+  .service:nth-child(even){flex-direction:row-reverse;}
+  .service .media{flex:1;height:320px;border-radius:6px;background:linear-gradient(135deg,var(--navy),#1c3a63);position:relative;overflow:hidden;box-shadow:0 16px 36px rgba(11,31,58,.14);transition:box-shadow .4s var(--ease);}
+  .service .media:hover{box-shadow:0 20px 44px rgba(11,31,58,.2);}
+  .service .media::before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 30% 20%, rgba(201,162,75,.16), transparent 60%);z-index:1;pointer-events:none;}
+  .media .photo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;animation:kenburns 26s ease-in-out infinite alternate;}
+  @keyframes kenburns{0%{transform:scale(1) translate(0,0);}100%{transform:scale(1.1) translate(-1.5%,-1.5%);}}
+  .media .badge-icon{position:absolute;bottom:14px;right:14px;width:50px;height:50px;border-radius:50%;background:rgba(7,20,39,.6);backdrop-filter:blur(4px);display:flex;align-items:center;justify-content:center;font-size:21px;color:var(--gold);border:1px solid rgba(201,162,75,.45);z-index:2;}
+  [dir="rtl"] .media .badge-icon{right:auto;left:14px;}
+  .service .text{flex:1;}
+  .service .num{font-family:'Inter';color:var(--gold);font-weight:700;font-size:13px;letter-spacing:1.5px;margin-bottom:10px;}
+  .service h3{font-size:25px;color:var(--navy);margin-bottom:14px;font-weight:600;}
+  .service p{color:var(--muted);font-size:14.5px;margin-bottom:16px;}
+  .service .extra{max-height:0;overflow:hidden;transition:max-height .5s var(--ease), margin .5s var(--ease);color:var(--muted);font-size:14px;}
+  .service .extra.open{max-height:220px;margin-bottom:16px;}
+  .readmore{font-family:'Inter';font-weight:700;font-size:12.5px;letter-spacing:.6px;text-transform:uppercase;color:var(--navy);background:none;border:none;border-bottom:2px solid var(--gold);padding-bottom:4px;display:inline-flex;align-items:center;gap:7px;transition:.3s;}
+  .readmore .arrow{transition:transform .3s var(--ease);}
+  .readmore.open .arrow{transform:rotate(90deg);}
+  .readmore:hover{color:var(--gold);}
+
+  .chipband{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin-top:8px;}
+  .chipband a{border:1px solid var(--navy);padding:12px 24px;border-radius:999px;font-weight:700;font-size:12.5px;color:var(--navy);transition:.3s var(--ease);}
+  .chipband a:hover{background:var(--navy);color:#fff;}
+
+  .news{background:#fff;}
+  .newsgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:26px;}
+  .newscard{border:1px solid #e6e1d1;transition:transform .4s var(--ease), box-shadow .4s var(--ease);}
+  .newscard:hover{transform:translateY(-6px);box-shadow:0 18px 36px rgba(11,31,58,.1);}
+  .newscard .thumb{height:160px;background:linear-gradient(135deg,#e9e2c8,#c9a24b33);overflow:hidden;position:relative;}
+  .newscard .thumb img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;animation:kenburns 30s ease-in-out infinite alternate;}
+  .newscard .body{padding:20px;}
+  .newscard .date{font-size:11.5px;color:var(--gold);letter-spacing:.6px;margin-bottom:8px;font-weight:600;}
+  .newscard h4{font-size:16px;color:var(--navy);font-weight:600;margin-bottom:10px;}
+  .newscard .extra{max-height:0;overflow:hidden;transition:max-height .5s var(--ease);color:var(--muted);font-size:13px;}
+  .newscard .extra.open{max-height:160px;margin-bottom:10px;}
+  .newscard a.more{font-size:11.5px;color:var(--muted);font-weight:700;background:none;border:none;font-family:inherit;}
+  .morenews{text-align:center;margin-top:40px;}
+  .morenews a{font-weight:700;letter-spacing:.6px;font-size:12.5px;text-transform:uppercase;color:var(--navy);border:1px solid var(--navy);padding:12px 28px;display:inline-block;transition:.3s;}
+  .morenews a:hover{background:var(--navy);color:#fff;}
+
+  .subs{background:var(--cream);text-align:center;overflow:hidden;}
+  .marquee{margin-top:26px;overflow:hidden;position:relative;-webkit-mask-image:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent);mask-image:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent);}
+  .marquee-track{display:flex;gap:64px;width:max-content;animation:scrollx 28s linear infinite;}
+  .marquee:hover .marquee-track{animation-play-state:paused;}
+  .marquee-track a{font-weight:700;font-size:15px;color:var(--navy);white-space:nowrap;letter-spacing:.3px;opacity:.7;transition:.3s;}
+  .marquee-track a:hover{opacity:1;color:var(--gold);}
+  @keyframes scrollx{from{transform:translateX(0);}to{transform:translateX(-50%);}}
+  [dir="rtl"] .marquee-track{animation-direction:reverse;}
+
+  /* Gallery slider */
+  .gallery{background:var(--navy-dark);color:#fff;overflow:hidden;}
+  .gallery .section-title h2{color:#fff;}
+  .gallery .section-title .kicker{color:var(--gold-light);}
+  .slider{position:relative;max-width:920px;margin:0 auto;border-radius:6px;overflow:hidden;box-shadow:0 24px 55px rgba(0,0,0,.35);}
+  .slider-track{display:flex;transition:transform .7s var(--ease);}
+  .slide{min-width:100%;position:relative;height:420px;background:var(--navy);opacity:.4;transform:scale(.93);transition:opacity .7s var(--ease), transform .7s var(--ease);}
+  .slide.active{opacity:1;transform:scale(1);}
+  .slide img{width:100%;height:100%;object-fit:cover;}
+  .slide .cap{position:absolute;left:0;right:0;bottom:0;padding:22px 26px;background:linear-gradient(0deg, rgba(4,12,26,.8), transparent);font-size:14.5px;font-weight:600;letter-spacing:.3px;transform:translateY(14px);opacity:0;transition:transform .6s var(--ease) .15s, opacity .6s var(--ease) .15s;}
+  .slide.active .cap{transform:translateY(0);opacity:1;}
+  .slider-progress{height:3px;background:rgba(255,255,255,.15);border-radius:3px;overflow:hidden;max-width:220px;margin:16px auto 0;}
+  .slider-progress-bar{height:100%;width:0%;background:var(--grad);border-radius:3px;}
+  .slider-progress-bar.animate{animation:sliderprogress 4.5s linear forwards;}
+  .slider:hover .slider-progress-bar{animation-play-state:paused;}
+  @keyframes sliderprogress{from{width:0%;}to{width:100%;}}
+  .slider-btn{position:absolute;top:50%;transform:translateY(-50%);width:42px;height:42px;border-radius:50%;background:rgba(4,12,26,.5);border:1px solid rgba(201,162,75,.4);color:var(--gold);display:flex;align-items:center;justify-content:center;font-size:18px;cursor:pointer;transition:.3s;z-index:3;}
+  .slider-btn:hover{background:var(--gold);color:var(--navy-dark);}
+  .slider-btn.prev{left:14px;}
+  .slider-btn.next{right:14px;}
+  .slider-dots{display:flex;gap:8px;justify-content:center;margin-top:18px;}
+  .slider-dots button{width:8px;height:8px;border-radius:50%;background:rgba(255,255,255,.22);border:none;padding:0;cursor:pointer;transition:.3s;}
+  .slider-dots button.active{background:var(--gold);width:22px;border-radius:5px;}
+  @media(max-width:700px){.slide{height:240px;}}
+
+  footer{background:var(--navy-dark);color:#c3ccd8;padding:56px 0 20px;position:relative;}
+  .footgrid{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:36px;margin-bottom:38px;}
+  .footgrid h5{color:#fff;font-size:13px;letter-spacing:1px;text-transform:uppercase;margin-bottom:18px;}
+  .footgrid ul li{margin-bottom:10px;font-size:12.5px;}
+  .footgrid ul li a{position:relative;transition:.25s;}
+  .footgrid ul li a:hover{color:var(--gold-light);}
+  .social{display:flex;gap:12px;margin-top:16px;}
+  .social a{width:36px;height:36px;border:1px solid rgba(201,162,75,.35);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:12.5px;transition:.3s var(--ease);}
+  .social a:hover{background:var(--gold);color:var(--navy-dark);}
+  .footbottom{border-top:1px solid rgba(255,255,255,.08);padding-top:20px;text-align:center;font-size:11.5px;color:#7e8ea3;display:flex;justify-content:center;align-items:center;gap:14px;flex-wrap:wrap;}
+  .admin-link{color:#4a5b73;font-size:10.5px;letter-spacing:.5px;border:1px solid rgba(255,255,255,.1);padding:5px 12px;border-radius:999px;transition:.3s;background:none;font-family:inherit;}
+  .admin-link:hover{color:var(--gold-light);border-color:var(--gold);}
+
+  #toTop{position:fixed;right:26px;bottom:96px;width:46px;height:46px;border-radius:50%;background:var(--navy);border:1px solid var(--gold);color:var(--gold);display:flex;align-items:center;justify-content:center;font-size:17px;cursor:pointer;opacity:0;visibility:hidden;transform:translateY(16px);transition:.35s var(--ease);z-index:900;}
+  #toTop.show{opacity:1;visibility:visible;transform:translateY(0);}
+  #toTop:hover{background:var(--gold);color:var(--navy-dark);}
+  [dir="rtl"] #toTop{right:auto;left:26px;}
+
+  /* ---------- WhatsApp virtual assistant ---------- */
+  .wa-fab{position:fixed;right:26px;bottom:26px;width:56px;height:56px;border-radius:50%;background:#25D366;color:#fff;display:flex;align-items:center;justify-content:center;font-size:26px;z-index:950;box-shadow:0 10px 24px rgba(37,211,102,.35);transition:.3s var(--ease);border:none;}
+  .wa-fab:hover{transform:scale(1.06);}
+  [dir="rtl"] .wa-fab{right:auto;left:26px;}
+  .wa-panel{position:fixed;right:26px;bottom:92px;width:330px;max-width:calc(100vw - 40px);background:#fff;border-radius:14px;overflow:hidden;box-shadow:0 25px 60px rgba(0,0,0,.3);z-index:1400;display:none;flex-direction:column;max-height:70vh;}
+  [dir="rtl"] .wa-panel{right:auto;left:26px;}
+  .wa-panel.show{display:flex;}
+  .wa-head{background:#25D366;color:#fff;padding:14px 16px;display:flex;align-items:center;gap:12px;}
+  .wa-head .avatar{width:36px;height:36px;border-radius:50%;background:#fff;color:#25D366;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:13px;flex-shrink:0;}
+  .wa-head .info b{display:block;font-size:13.5px;}
+  .wa-head .info span{font-size:11px;opacity:.9;display:flex;align-items:center;gap:5px;}
+  .wa-head .info .online{width:7px;height:7px;background:#c8ffd4;border-radius:50%;display:inline-block;}
+  .wa-close{margin-left:auto;background:none;border:none;color:#fff;font-size:19px;cursor:pointer;}
+  .wa-body{flex:1;overflow-y:auto;padding:14px;background:#e5ded6;display:flex;flex-direction:column;gap:9px;}
+  .wa-msg{max-width:80%;padding:8px 12px;border-radius:10px;font-size:12.5px;line-height:1.4;}
+  .wa-msg.bot{background:#fff;align-self:flex-start;border-top-left-radius:2px;}
+  .wa-msg.user{background:#dcf8c6;align-self:flex-end;border-top-right-radius:2px;}
+  .wa-msg .time{display:block;font-size:9px;color:#8a8f8a;margin-top:3px;text-align:right;}
+  .wa-typing{align-self:flex-start;background:#fff;padding:8px 12px;border-radius:10px;border-top-left-radius:2px;display:flex;gap:4px;}
+  .wa-typing span{width:6px;height:6px;background:#999;border-radius:50%;animation:typingdot 1.2s infinite;display:inline-block;}
+  .wa-typing span:nth-child(2){animation-delay:.2s;}
+  .wa-typing span:nth-child(3){animation-delay:.4s;}
+  @keyframes typingdot{0%,60%,100%{opacity:.3;transform:translateY(0);}30%{opacity:1;transform:translateY(-3px);}}
+  .wa-quick{display:flex;flex-wrap:wrap;gap:6px;padding:10px 14px;background:#fff;border-top:1px solid #eee;}
+  .wa-quick button{background:#f0f2f5;border:1px solid #ddd;border-radius:999px;padding:6px 11px;font-size:11px;font-weight:600;color:#333;cursor:pointer;}
+  .wa-quick button:hover{background:#25D366;color:#fff;border-color:#25D366;}
+  .wa-foot{padding:10px 14px;background:#fff;border-top:1px solid #eee;display:flex;gap:8px;}
+  .wa-foot input{flex:1;border:1px solid #ddd;border-radius:999px;padding:9px 14px;font-size:12.5px;font-family:inherit;}
+  .wa-foot button{background:#25D366;color:#fff;border:none;width:36px;height:36px;border-radius:50%;font-size:14px;flex-shrink:0;cursor:pointer;}
+  .wa-cta{display:block;text-align:center;background:#128C7E;color:#fff;padding:10px;font-size:12px;font-weight:700;cursor:pointer;border:none;width:100%;}
+
+  /* ---------- Admin Portal ---------- */
+  .admin-fab{position:fixed;left:26px;bottom:26px;width:46px;height:46px;border-radius:50%;background:var(--navy-dark);border:1px solid var(--gold);color:var(--gold);display:flex;align-items:center;justify-content:center;font-size:17px;z-index:900;transition:.3s var(--ease);}
+  .admin-fab:hover{background:var(--gold);color:var(--navy-dark);}
+  [dir="rtl"] .admin-fab{left:auto;right:26px;bottom:150px;}
+  .notif-fab{position:fixed;left:82px;bottom:26px;width:46px;height:46px;border-radius:50%;background:var(--navy-dark);border:1px solid var(--gold);color:var(--gold);display:flex;align-items:center;justify-content:center;font-size:17px;z-index:900;transition:.3s var(--ease);}
+  .notif-fab:hover{background:var(--gold);color:var(--navy-dark);}
+  .notif-badge{position:absolute;top:-4px;right:-4px;background:#c0392b;color:#fff;font-size:10px;font-weight:800;min-width:17px;height:17px;border-radius:9px;display:flex;align-items:center;justify-content:center;padding:0 3px;}
+  .modal-overlay{position:fixed;inset:0;background:rgba(4,12,26,.68);backdrop-filter:blur(4px);z-index:2000;display:none;align-items:center;justify-content:center;padding:20px;}
+  .modal-overlay.show{display:flex;}
+  .modal-box{background:#fff;width:100%;max-width:380px;border-radius:8px;padding:32px 28px;position:relative;box-shadow:0 35px 80px rgba(0,0,0,.35);animation:modalIn .35s var(--ease);}
+  @keyframes modalIn{from{opacity:0;transform:translateY(16px) scale(.97);}to{opacity:1;transform:translateY(0) scale(1);}}
+  .modal-box h3{font-size:19px;color:var(--navy);margin-bottom:6px;}
+  .modal-box p.hint{font-size:11.5px;color:var(--muted);margin-bottom:20px;}
+  .modal-box label{display:block;font-size:12px;font-weight:700;color:var(--navy);margin-bottom:6px;margin-top:14px;letter-spacing:.3px;text-transform:uppercase;}
+  .modal-box input, .modal-box textarea{width:100%;padding:11px 13px;border:1px solid #d8d2be;border-radius:4px;font-size:13.5px;font-family:inherit;transition:.25s;}
+  .modal-box input:focus, .modal-box textarea:focus{outline:none;border-color:var(--gold);}
+  .modal-box .actions{display:flex;gap:10px;margin-top:22px;}
+  .modal-box .actions button{flex:1;padding:11px;border-radius:4px;font-weight:700;font-size:13px;border:none;}
+  .btn-cancel{background:#f0ede3;color:var(--text);}
+  .btn-login{background:var(--navy);color:#fff;}
+  .btn-login:hover{background:var(--gold);color:var(--navy-dark);}
+  .modal-close{position:absolute;top:12px;right:14px;background:none;border:none;font-size:19px;color:var(--muted);}
+  .login-error{color:#c0392b;font-size:12px;margin-top:12px;display:none;}
+  .login-error.show{display:block;}
+
+  #adminBar{position:fixed;top:0;left:0;right:0;background:var(--navy-dark);border-bottom:2px solid var(--gold);color:#fff;z-index:1500;display:none;align-items:center;justify-content:space-between;padding:9px 22px;font-size:12.5px;flex-wrap:wrap;gap:10px;}
+  #adminBar.show{display:flex;}
+  #adminBar .status{color:var(--gold-light);font-weight:700;display:flex;align-items:center;gap:8px;}
+  #adminBar .status .dot{width:7px;height:7px;background:#4caf50;border-radius:50%;animation:pulse2 1.5s ease-in-out infinite;}
+  @keyframes pulse2{0%,100%{opacity:1;}50%{opacity:.3;}}
+  #adminBar .abtns{display:flex;gap:8px;flex-wrap:wrap;}
+  #adminBar button{background:rgba(255,255,255,.08);color:#fff;border:1px solid rgba(255,255,255,.2);padding:7px 13px;border-radius:4px;font-size:12px;font-weight:600;transition:.25s;}
+  #adminBar button:hover{background:var(--gold);color:var(--navy-dark);border-color:var(--gold);}
+  #adminBar button.danger:hover{background:#c0392b;color:#fff;border-color:#c0392b;}
+  body.admin-active{padding-top:44px;}
+  body.admin-active header{top:44px;}
+
+  .editable{transition:outline .2s, background .2s;}
+  body.edit-mode .editable{outline:1px dashed rgba(201,162,75,.55);outline-offset:4px;cursor:text;border-radius:2px;}
+  body.edit-mode .editable:hover{background:rgba(201,162,75,.07);}
+  body.edit-mode .editable:focus{outline:2px solid var(--gold);background:rgba(201,162,75,.1);}
+  .add-text-btn{display:none;margin:18px auto 0;background:#fff;border:1.5px dashed var(--gold);color:var(--navy);padding:9px 18px;border-radius:999px;font-size:12px;font-weight:700;letter-spacing:.3px;}
+  body.edit-mode .add-text-btn{display:inline-flex;align-items:center;gap:6px;}
+  .add-text-btn:hover{background:var(--gold);color:#fff;}
+
+  /* Business tracking dashboard */
+  .track-box{max-width:520px;}
+  .track-grid{display:grid;grid-template-columns:1fr 1fr;gap:11px;margin:16px 0;}
+  .track-card{background:var(--cream);border:1px solid #e6e1d1;border-radius:8px;padding:13px;}
+  .track-card .num{font-size:22px;font-weight:800;color:var(--navy);}
+  .track-card .lbl{font-size:10.5px;color:var(--muted);text-transform:uppercase;letter-spacing:.5px;margin-top:4px;}
+  .track-bars{margin-top:10px;max-height:200px;overflow-y:auto;}
+  .track-bar-row{display:flex;align-items:center;gap:10px;margin-bottom:9px;font-size:12px;}
+  .track-bar-row .name{width:118px;flex-shrink:0;color:var(--text);text-transform:capitalize;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+  .track-bar-track{flex:1;background:#efeadd;border-radius:6px;height:9px;overflow:hidden;}
+  .track-bar-fill{height:100%;background:linear-gradient(90deg,var(--gold),var(--gold-light));border-radius:6px;transition:width .6s var(--ease);}
+  .track-bar-row .count{width:28px;text-align:right;color:var(--muted);}
+  .track-actions{display:flex;gap:10px;margin-top:18px;}
+  .track-actions button{flex:1;padding:10px;border-radius:6px;font-weight:700;font-size:12px;border:none;}
+
+  /* Notifications panel */
+  .notif-box{max-width:400px;}
+  .notif-list{max-height:320px;overflow-y:auto;margin-top:14px;}
+  .notif-item{display:flex;gap:10px;padding:11px 0;border-bottom:1px solid #eee6d3;}
+  .notif-item:last-child{border-bottom:none;}
+  .notif-item .ic{width:32px;height:32px;border-radius:50%;background:var(--cream);display:flex;align-items:center;justify-content:center;font-size:14px;flex-shrink:0;}
+  .notif-item .body2{flex:1;}
+  .notif-item .title2{font-size:12.5px;font-weight:700;color:var(--navy);}
+  .notif-item .desc{font-size:11.5px;color:var(--muted);margin-top:2px;}
+  .notif-item .stars{color:var(--gold);font-size:11px;}
+  .notif-item .time2{font-size:10px;color:#a7a196;margin-top:2px;}
+  .notif-empty{text-align:center;color:var(--muted);font-size:12.5px;padding:30px 0;}
+
+  /* Review popup */
+  .review-toast{position:fixed;left:50%;bottom:26px;transform:translateX(-50%) translateY(140%);width:340px;max-width:calc(100vw - 32px);background:#fff;border-radius:10px;box-shadow:0 25px 60px rgba(0,0,0,.25);padding:22px 22px 18px;z-index:1300;transition:transform .5s var(--ease);border-top:3px solid var(--gold);}
+  .review-toast.show{transform:translateX(-50%) translateY(0);}
+  .review-toast h4{font-size:15.5px;color:var(--navy);margin-bottom:6px;}
+  .review-toast p{font-size:12.5px;color:var(--muted);margin-bottom:12px;}
+  .stars-input{display:flex;gap:6px;font-size:24px;margin-bottom:12px;justify-content:center;}
+  .stars-input span{cursor:pointer;color:#ddd6c4;transition:.2s;}
+  .stars-input span.active{color:var(--gold);}
+  .review-toast textarea{width:100%;border:1px solid #ddd6c4;border-radius:6px;padding:9px 11px;font-size:12.5px;font-family:inherit;resize:none;height:56px;margin-bottom:12px;}
+  .review-toast .ract{display:flex;gap:8px;}
+  .review-toast .ract button{flex:1;padding:10px;border-radius:6px;font-size:12.5px;font-weight:700;border:none;}
+  .review-close{position:absolute;top:10px;right:12px;background:none;border:none;font-size:16px;color:var(--muted);}
+  .review-thanks{text-align:center;padding:8px 0;color:var(--navy);font-size:13.5px;font-weight:600;}
+
+  @media(max-width:1000px){
+    nav.mainnav{position:fixed;top:0;right:0;height:100vh;width:290px;background:var(--navy-dark);flex-direction:column;padding:96px 28px;transform:translateX(100%);transition:transform .4s var(--ease);overflow-y:auto;}
+    nav.mainnav.open{transform:translateX(0);}
+    nav.mainnav > ul{flex-direction:column;}
+    nav.mainnav > ul > li > a{padding:15px 0;}
+    nav.mainnav > ul > li > a::after{display:none;}
+    .dropdown{position:static;opacity:1;visibility:visible;transform:none;background:transparent;box-shadow:none;border-top:none;padding:0 0 0 14px;display:none;max-height:none;}
+    nav.mainnav > ul > li.open .dropdown{display:block;}
+    .burger{display:flex;}
+    .service, .service:nth-child(even){flex-direction:column;}
+    .stats,.newsgrid{grid-template-columns:1fr;}
+    .footgrid{grid-template-columns:1fr 1fr;}
+    .hero h1{font-size:26px;}
+    .topbar .container > div:first-child{display:none;}
+  }
+
+  @media(prefers-reduced-motion: reduce){
+    *{animation:none!important;transition:none!important;}
+  }
+</style>
+</head>
+<body>
+
+<div id="preloader"><div class="pl-mark"></div></div>
+<div id="progress"></div>
+
+<div id="adminBar">
+  <div class="status"><span class="dot"></span> Admin Mode Active — click any dashed text to edit</div>
+  <div class="abtns">
+    <button id="btnTracking">📊 Business Tracking</button>
+    <button id="btnSave">💾 Save Changes</button>
+    <button id="btnReset" class="danger">↺ Reset to Default</button>
+    <button id="btnLogout" class="danger">Logout</button>
+  </div>
+</div>
+
+<div class="topbar">
+  <div class="container">
+    <div data-i18n="topbar_address">P.O. Box 819, Safat 13009, Kuwait &nbsp;|&nbsp; Tel: (+965) 2225-5000</div>
+    <div>
+      <button id="langToggle" type="button">العربية</button>
+      <a href="#" data-i18n="nav_online">Online Registration</a>
+    </div>
+  </div>
+</div>
+
+<header id="siteHeader">
+  <div class="container navwrap">
+    <a href="#about" class="logo">
+      <div class="mark"><img src="https://lh3.googleusercontent.com/d/1T0SKTUsiHG_oQL8sNJ31QA6H7DTErUSO=w400" alt="KMEFIC logo" loading="lazy"></div>
+      <div class="name">KME<span>FIC</span></div>
+    </a>
+    <nav class="mainnav" id="mainnav">
+      <ul>
+        <li><a href="#about" data-i18n="nav_about">About Us</a>
+          <ul class="dropdown">
+            <li><a href="#about" data-i18n="about_history">Our History</a></li>
+            <li><a href="#about" data-i18n="about_board">Board of Directors</a></li>
+            <li><a href="#about" data-i18n="about_committees">Committees</a></li>
+            <li><a href="#about" data-i18n="about_exec">Executive Management</a></li>
+          </ul>
+        </li>
+        <li><a href="#services" data-i18n="nav_services">Our Services</a>
+          <ul class="dropdown">
+            <li><a href="#services" data-i18n="svc_asset">Asset Management</a>
+              <ul class="sub">
+                <li><a href="#services" data-i18n="svc_investment_funds">Investment Funds</a>
+                  <ul class="sub">
+                    <li><a href="#services" data-i18n="svc_al_rouyah">Al Rouyah Fund</a></li>
+                    <li><a href="#services" data-i18n="svc_al_huda">Al Huda Islamic Fund</a></li>
+                  </ul>
+                </li>
+                <li><a href="#services" data-i18n="svc_portfolio">Portfolio Management</a></li>
+                <li><a href="#services" data-i18n="svc_market_maker">Market Maker</a></li>
+              </ul>
+            </li>
+            <li><a href="#services" data-i18n="svc_brokerage">Brokerage</a>
+              <ul class="sub"><li><a href="#services" data-i18n="svc_awsat">Awsat E-Trading</a></li></ul>
+            </li>
+          </ul>
+        </li>
+        <li><a href="#investor" data-i18n="nav_investor">Investor Relations</a>
+          <ul class="dropdown">
+            <li><a href="#investor" data-i18n="ir_quarterly">Quarterly Financial Statements</a></li>
+            <li><a href="#investor" data-i18n="ir_annual">Annual Financial Reports</a></li>
+            <li><a href="#investor" data-i18n="ir_disclosure">Disclosure and Transparency</a></li>
+            <li><a href="#investor" data-i18n="ir_governance">Corporate Governance</a>
+              <ul class="sub">
+                <li><a href="#investor" data-i18n="ir_gov_structure">Governance Structure</a></li>
+                <li><a href="#investor" data-i18n="ir_internal_control">Internal Control</a></li>
+                <li><a href="#investor" data-i18n="ir_code_conduct">Code of Conduct</a></li>
+                <li><a href="#investor" data-i18n="ir_shareholders">Shareholders</a></li>
+                <li><a href="#investor" data-i18n="ir_whistle">Whistle Blowing</a></li>
+              </ul>
+            </li>
+          </ul>
+        </li>
+        <li><a href="#media" data-i18n="nav_media">Media Center</a>
+          <ul class="dropdown">
+            <li><a href="#media" data-i18n="media_news">KMEFIC News &amp; Disclosures</a></li>
+            <li><a href="#media" data-i18n="media_funds_news">Funds News &amp; Disclosures</a></li>
+            <li><a href="#media" data-i18n="media_press">Media News</a></li>
+            <li><a href="#media" data-i18n="media_social">Social Responsibilities</a></li>
+            <li><a href="#gallery" data-i18n="media_gallery">Gallery</a></li>
+          </ul>
+        </li>
+        <li><a href="#careers" data-i18n="nav_careers">Careers</a>
+          <ul class="dropdown">
+            <li><a href="#careers" data-i18n="careers_culture">Our Culture</a></li>
+            <li><a href="#careers" data-i18n="careers_training">Training &amp; Development</a></li>
+            <li><a href="#careers" data-i18n="careers_kuwaitization">Kuwaitization / Localization</a></li>
+            <li><a href="#careers" data-i18n="careers_comp">Compensation &amp; Benefits</a></li>
+            <li><a href="#careers" data-i18n="careers_job">Job Opening</a></li>
+          </ul>
+        </li>
+        <li><a href="#contact" data-i18n="nav_contact">Contact Us</a></li>
+        <li><a href="#" class="cta-btn" data-i18n="nav_online">Online Registration</a></li>
+      </ul>
+    </nav>
+    <button class="burger" id="burger" aria-label="Toggle menu"><span></span><span></span><span></span></button>
+  </div>
+</header>
+
+<section class="hero" id="about">
+  <div class="cover-photo"><img src="https://lh3.googleusercontent.com/d/17SPwPLxlQq9BlBRZpJ9NV-oYAMVJ0-1W=w1600" alt="KMEFIC - Building Wealth, Securing Futures" loading="lazy" onerror="this.parentElement.style.display='none'"></div>
+  <div class="orbit o1"></div>
+  <div class="orbit o2"></div>
+  <div class="blob b1"></div>
+  <div class="blob b2"></div>
+  <div class="blob b3"></div>
+  <div class="particles" id="particles"></div>
+  <div class="container">
+    <div class="kicker reveal in" data-i18n="hero_kicker">Numbers Speak for Themselves</div>
+    <h1 class="reveal in editable" contenteditable="false" data-edit-id="hero-h1" data-i18n="hero_h1">Innovative investment products and services across the GCC and Middle East.</h1>
+    <p class="sub reveal in editable" contenteditable="false" data-edit-id="hero-sub" data-i18n="hero_sub">KMEFIC leads the region with superior trading and portfolio management technology, robust research, and a legacy of firsts in the market.</p>
+    <p class="asof reveal in" data-i18n="hero_asof">Figures as of 31 December 2025</p>
+    <div class="stats reveal in">
+      <div class="stat"><div class="label" data-i18n="stat_assets">Total Assets (KD)</div><div class="value" data-count="284500000">0</div><div class="footnote" data-i18n="stat_footnote">Sample figures for design preview</div></div>
+      <div class="stat"><div class="label" data-i18n="stat_capital">Share Capital (KD)</div><div class="value" data-count="41200000">0</div><div class="footnote" data-i18n="stat_footnote">Sample figures for design preview</div></div>
+      <div class="stat"><div class="label" data-i18n="stat_equity">Total Equity (KD)</div><div class="value" data-count="97600000">0</div><div class="footnote" data-i18n="stat_footnote">Sample figures for design preview</div></div>
+    </div>
+  </div>
+</section>
+
+<div class="help reveal">
+  <div class="container">
+    <h3 data-i18n="help_title">How can we help?</h3>
+    <select id="selWho">
+      <option value="" data-i18n="help_who_ph">I am: — Please select —</option>
+      <option value="individual" data-i18n="help_who_ind">an Individual</option>
+      <option value="corporate" data-i18n="help_who_corp">a Corporate</option>
+    </select>
+    <select id="selWhat">
+      <option value="" data-i18n="help_what_ph">Looking for: — Please select —</option>
+      <option value="services" data-i18n="svc_asset">Asset Management</option>
+      <option value="services" data-i18n="svc_brokerage">Brokerage</option>
+      <option value="investor" data-i18n="nav_investor">Investor Relations</option>
+      <option value="careers" data-i18n="nav_careers">Careers</option>
+    </select>
+    <button id="btnGo" data-i18n="help_go">Go</button>
+    <div class="help-msg" id="helpMsg" data-i18n="help_msg">Please select both options above to continue.</div>
+  </div>
+</div>
+
+<section class="section" id="services">
+  <div class="container">
+    <div class="section-title reveal"><div class="kicker" data-i18n="services_kicker">What We Do</div><h2 data-i18n="services_title">Our Services</h2><div class="rule"></div></div>
+
+    <div class="service reveal-l">
+      <div class="media" data-icon="◆">
+        <img class="photo" src="https://picsum.photos/seed/kmefic-asset/900/700" alt="Asset Management" loading="lazy" onerror="this.remove()">
+        <div class="badge-icon">◆</div>
+      </div>
+      <div class="text">
+        <div class="num" data-i18n="svc1_num">01 — Asset Management</div>
+        <h3 class="editable" contenteditable="false" data-edit-id="svc1-title" data-i18n="svc_asset">Asset Management</h3>
+        <p class="editable" contenteditable="false" data-edit-id="svc1-p" data-i18n="svc1_p">Serving the GCC and broader Middle East region. As a pioneering investment company that has generated many firsts in the market, KMEFIC leads the GCC region with superior trading and portfolio management technology, enabling it to leverage robust research to identify and capture dynamic investment opportunities.</p>
+        <div class="extra" id="extra1"><p data-i18n="svc1_extra">Our Asset Management division oversees investment funds, discretionary portfolio management, and market-making activities, serving both individual and institutional clients across the region with a disciplined, research-led approach.</p></div>
+        <button class="readmore" data-target="extra1" data-i18n-more="1"><span class="rm-label" data-i18n="btn_readmore">Read More</span> <span class="arrow">→</span></button>
+      </div>
+    </div>
+
+    <div class="service reveal-r">
+      <div class="media" data-icon="◇">
+        <img class="photo" src="https://picsum.photos/seed/kmefic-brokerage/900/700" alt="Brokerage" loading="lazy" onerror="this.remove()">
+        <div class="badge-icon">◇</div>
+      </div>
+      <div class="text">
+        <div class="num" data-i18n="svc2_num">02 — Brokerage</div>
+        <h3 class="editable" contenteditable="false" data-edit-id="svc2-title" data-i18n="svc_brokerage">Brokerage</h3>
+        <p class="editable" contenteditable="false" data-edit-id="svc2-p" data-i18n="svc2_p">KMEFIC provides brokerage services online and offline in Kuwait and various other markets using a single platform. Based in Kuwait, KMEFIC operates subsidiaries across five markets covering the Kuwait Stock Exchange, Dubai Financial Market, Abu Dhabi Securities Exchange, Muscat Securities Market, and more — via Awsat E-Trading.</p>
+        <div class="extra" id="extra2"><p data-i18n="svc2_extra">Awsat E-Trading gives clients a single dashboard to trade across regional exchanges, with real-time market data, order routing, and dedicated relationship support.</p></div>
+        <button class="readmore" data-target="extra2"><span class="rm-label" data-i18n="btn_readmore">Read More</span> <span class="arrow">→</span></button>
+      </div>
+    </div>
+
+    <div class="service reveal-l">
+      <div class="media" data-icon="◈">
+        <img class="photo" src="https://picsum.photos/seed/kmefic-cars/900/700" alt="KMEFIC Cars" loading="lazy" onerror="this.remove()">
+        <div class="badge-icon">◈</div>
+      </div>
+      <div class="text">
+        <div class="num" data-i18n="svc3_num">03 — KMEFIC Cars</div>
+        <h3 class="editable" contenteditable="false" data-edit-id="svc3-title" data-i18n="svc_cars">KMEFIC Cars</h3>
+        <p class="editable" contenteditable="false" data-edit-id="svc3-p" data-i18n="svc3_p">Established in 2021 as a subsidiary of KMEFIC, KMEFIC Cars has swiftly emerged as a leading car loans company, revolutionizing the automotive financing landscape — empowering individuals to realize their dream of owning a car. We have served over 200 clients and continue to grow.</p>
+        <div class="extra" id="extra3"><p data-i18n="svc3_extra">Flexible financing plans, fast approvals, and a dedicated advisory team make KMEFIC Cars a trusted partner for individuals across Kuwait looking to finance their next vehicle.</p></div>
+        <button class="readmore" data-target="extra3"><span class="rm-label" data-i18n="btn_readmore">Read More</span> <span class="arrow">→</span></button>
+      </div>
+    </div>
+    <button class="add-text-btn" data-add-target="services-extra">+ Add Text Block</button>
+    <div id="services-extra"></div>
+  </div>
+</section>
+
+<section class="section compact" id="investor" style="background:#fff;">
+  <div class="container">
+    <div class="section-title reveal"><div class="kicker" data-i18n="investor_kicker">Transparency</div><h2 data-i18n="investor_title">Investor Relations</h2><div class="rule"></div>
+      <p class="lead editable" contenteditable="false" data-edit-id="investor-lead" data-i18n="investor_lead">Quarterly and annual disclosures, governance structure, and shareholder information — everything investors need in one place.</p>
+    </div>
+    <div class="chipband reveal">
+      <a href="#investor" data-i18n="ir_quarterly">Quarterly Financial Statements</a>
+      <a href="#investor" data-i18n="ir_annual">Annual Financial Reports</a>
+      <a href="#investor" data-i18n="ir_disclosure">Disclosure &amp; Transparency</a>
+      <a href="#investor" data-i18n="ir_governance">Corporate Governance</a>
+    </div>
+    <button class="add-text-btn" data-add-target="investor-extra">+ Add Text Block</button>
+    <div id="investor-extra"></div>
+  </div>
+</section>
+
+<section class="section news" id="media">
+  <div class="container">
+    <div class="section-title reveal"><div class="kicker" data-i18n="media_kicker">Stay Informed</div><h2 data-i18n="media_title">Latest News</h2><div class="rule"></div></div>
+    <div class="newsgrid">
+      <div class="newscard reveal" style="transition-delay:.05s">
+        <div class="thumb"><img src="https://picsum.photos/seed/kmefic-news1/700/500" alt="" loading="lazy" onerror="this.remove()"></div>
+        <div class="body">
+          <div class="date" data-i18n="media_news">KMEFIC News &amp; Disclosures</div>
+          <h4 class="editable" contenteditable="false" data-edit-id="news1-title" data-i18n="news1_title">Quarterly disclosure update</h4>
+          <div class="extra" id="nextra1"><p data-i18n="news1_extra">KMEFIC has published its latest quarterly disclosure in line with regulatory requirements. Full statements are available to shareholders upon request.</p></div>
+          <button class="more" data-target="nextra1"><span class="rm-label" data-i18n="btn_readmore">Read More</span></button>
+        </div>
+      </div>
+      <div class="newscard reveal" style="transition-delay:.18s">
+        <div class="thumb"><img src="https://picsum.photos/seed/kmefic-news2/700/500" alt="" loading="lazy" onerror="this.remove()"></div>
+        <div class="body">
+          <div class="date" data-i18n="media_funds_news">Funds News &amp; Disclosures</div>
+          <h4 class="editable" contenteditable="false" data-edit-id="news2-title" data-i18n="news2_title">Al Rouyah Fund performance note</h4>
+          <div class="extra" id="nextra2"><p data-i18n="news2_extra">An updated performance note for Al Rouyah Fund covering the latest reporting period is now available through investor channels.</p></div>
+          <button class="more" data-target="nextra2"><span class="rm-label" data-i18n="btn_readmore">Read More</span></button>
+        </div>
+      </div>
+      <div class="newscard reveal" style="transition-delay:.30s">
+        <div class="thumb"><img src="https://picsum.photos/seed/kmefic-news3/700/500" alt="" loading="lazy" onerror="this.remove()"></div>
+        <div class="body">
+          <div class="date" data-i18n="media_press">Media News</div>
+          <h4 class="editable" contenteditable="false" data-edit-id="news3-title" data-i18n="news3_title">KMEFIC in the press</h4>
+          <div class="extra" id="nextra3"><p data-i18n="news3_extra">Recent coverage highlights KMEFIC's continued growth across asset management, brokerage, and automotive financing.</p></div>
+          <button class="more" data-target="nextra3"><span class="rm-label" data-i18n="btn_readmore">Read More</span></button>
+        </div>
+      </div>
+    </div>
+    <div class="morenews reveal"><a href="#media" data-i18n="morenews_label">More News</a></div>
+    <button class="add-text-btn" data-add-target="media-extra">+ Add Text Block</button>
+    <div id="media-extra"></div>
+  </div>
+</section>
+
+<section class="section gallery" id="gallery">
+  <div class="container">
+    <div class="section-title reveal"><div class="kicker" data-i18n="gallery_kicker">In Pictures</div><h2 data-i18n="gallery_title">KMEFIC Gallery</h2><div class="rule"></div></div>
+    <div class="slider" id="gallerySlider">
+      <div class="slider-track" id="sliderTrack">
+        <div class="slide"><img src="https://kmefic.com/wp-content/uploads/2024/11/asset-mgt3.jpg" alt="Asset Management" loading="lazy"><div class="cap" data-i18n="svc_asset">Asset Management</div></div>
+        <div class="slide"><img src="https://kmefic.com/wp-content/uploads/2024/11/brokerage2.jpg" alt="Brokerage" loading="lazy"><div class="cap" data-i18n="gallery_cap2">Brokerage &amp; Awsat E-Trading</div></div>
+        <div class="slide"><img src="https://kmefic.com/wp-content/uploads/2024/06/k2-cars.jpg" alt="KMEFIC Cars" loading="lazy"><div class="cap" data-i18n="svc_cars">KMEFIC Cars</div></div>
+        <div class="slide"><img src="https://kmefic.com/wp-content/uploads/2024/11/interior-1.jpg" alt="KMEFIC Offices" loading="lazy"><div class="cap" data-i18n="gallery_cap4">Our Offices</div></div>
+        <div class="slide"><img src="https://kmefic.com/wp-content/uploads/2025/02/img-profile.jpg" alt="KMEFIC Team" loading="lazy"><div class="cap" data-i18n="gallery_cap5">Our People</div></div>
+        <div class="slide"><img src="https://kmefic.com/wp-content/uploads/2021/12/link-tree-kmefic.jpg" alt="KMEFIC Group" loading="lazy"><div class="cap" data-i18n="gallery_cap6">KMEFIC Group</div></div>
+        <div class="slide"><img src="https://lh3.googleusercontent.com/d/1YtiBYvxg3a0Jfc1Vpc9Q4geFlLXjs8jZ=w1600" alt="Empowering Smarter Financial Decisions" loading="lazy"><div class="cap">Empowering Smarter Financial Decisions</div></div>
+        <div class="slide"><img src="https://lh3.googleusercontent.com/d/12PO2EOAveg8noNTTKsSh24U8KNOGh6kb=w1600" alt="Dream. Plan. Do. Repeat." loading="lazy"><div class="cap">Dream. Plan. Do. Repeat.</div></div>
+      </div>
+      <button class="slider-btn prev" id="sliderPrev" aria-label="Previous slide">‹</button>
+      <button class="slider-btn next" id="sliderNext" aria-label="Next slide">›</button>
+    </div>
+    <div class="slider-dots" id="sliderDots"></div>
+    <div class="slider-progress"><div class="slider-progress-bar" id="sliderProgress"></div></div>
+    <p style="text-align:center;font-size:11px;color:#8ea0b8;margin-top:14px;" data-i18n="gallery_source">Images sourced from kmefic.com</p>
+  </div>
+</section>
+
+<section class="section subs">
+  <div class="container">
+    <div class="section-title reveal"><div class="kicker" data-i18n="subs_kicker">Group</div><h2 data-i18n="subs_title">Subsidiaries &amp; Quick Links</h2><div class="rule"></div></div>
+    <div class="marquee">
+      <div class="marquee-track">
+        <a href="http://www.mefbc.com/" target="_blank" data-i18n="subs_mefbc">MEFBC</a>
+        <a href="#services" data-i18n="svc_cars">KMEFIC Cars</a>
+        <a href="#services" data-i18n="svc_awsat">Awsat E-Trading</a>
+        <a href="#services" data-i18n="svc_al_rouyah">Al Rouyah Fund</a>
+        <a href="#services" data-i18n="svc_al_huda">Al Huda Islamic Fund</a>
+        <a href="http://www.mefbc.com/" target="_blank" data-i18n="subs_mefbc">MEFBC</a>
+        <a href="#services" data-i18n="svc_cars">KMEFIC Cars</a>
+        <a href="#services" data-i18n="svc_awsat">Awsat E-Trading</a>
+        <a href="#services" data-i18n="svc_al_rouyah">Al Rouyah Fund</a>
+        <a href="#services" data-i18n="svc_al_huda">Al Huda Islamic Fund</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section compact" id="careers" style="background:#fff;">
+  <div class="container">
+    <div class="section-title reveal"><div class="kicker" data-i18n="careers_section_kicker">Join Us</div><h2 data-i18n="careers_section_title">Careers at KMEFIC</h2><div class="rule"></div>
+      <p class="lead editable" contenteditable="false" data-edit-id="careers-lead" data-i18n="careers_lead">We invest in our people through training, a strong Kuwaitization program, and competitive compensation — build your career with a regional market leader.</p>
+    </div>
+    <div class="chipband reveal">
+      <a href="#careers" data-i18n="careers_culture">Our Culture</a>
+      <a href="#careers" data-i18n="careers_training">Training &amp; Development</a>
+      <a href="#careers" data-i18n="careers_comp">Compensation &amp; Benefits</a>
+      <a href="#careers" data-i18n="careers_job">Job Opening</a>
+    </div>
+    <button class="add-text-btn" data-add-target="careers-extra">+ Add Text Block</button>
+    <div id="careers-extra"></div>
+  </div>
+</section>
+
+<footer id="contact">
+  <div class="container">
+    <div class="footgrid">
+      <div>
+        <h5 data-i18n="foot_h_kmefic">KMEFIC</h5>
+        <p style="font-size:12.5px;max-width:280px;" class="editable" contenteditable="false" data-edit-id="foot-address" data-i18n-html="foot_address">P.O. Box 819, Safat 13009, Kuwait<br>Tel: (+965) 2225-5000<br>customerservice@kmefic.com.kw</p>
+        <div class="social">
+          <a href="#">f</a><a href="#">x</a><a href="#">▶</a>
+        </div>
+      </div>
+      <div>
+        <h5 data-i18n="foot_h_company">Company</h5>
+        <ul>
+          <li><a href="#about" data-i18n="nav_about">About Us</a></li>
+          <li><a href="#investor" data-i18n="nav_investor">Investor Relations</a></li>
+          <li><a href="#media" data-i18n="nav_media">Media Center</a></li>
+          <li><a href="#careers" data-i18n="nav_careers">Careers</a></li>
+        </ul>
+      </div>
+      <div>
+        <h5 data-i18n="foot_h_services">Services</h5>
+        <ul>
+          <li><a href="#services" data-i18n="svc_asset">Asset Management</a></li>
+          <li><a href="#services" data-i18n="svc_brokerage">Brokerage</a></li>
+          <li><a href="#services" data-i18n="svc_awsat">Awsat E-Trading</a></li>
+          <li><a href="#services" data-i18n="svc_cars">KMEFIC Cars</a></li>
+        </ul>
+      </div>
+      <div>
+        <h5 data-i18n="foot_h_quicklinks">Quick Links</h5>
+        <ul>
+          <li><a href="#" data-i18n="nav_online">Online Registration</a></li>
+          <li><a href="#" data-i18n="foot_market_monitor">Market Monitor</a></li>
+          <li><a href="#careers" data-i18n="careers_job">Job Opening</a></li>
+          <li><a href="#contact" data-i18n="nav_contact">Contact Us</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footbottom">
+      <span class="editable" contenteditable="false" data-edit-id="foot-copy" data-i18n="foot_copy">KMEFIC © 2026. All rights reserved.</span>
+      <button class="admin-link" id="adminTrigger">Admin</button>
+    </div>
+  </div>
+</footer>
+
+<div id="toTop">↑</div>
+<button class="admin-fab" id="adminFab" title="Admin Login">🔒</button>
+<button class="notif-fab" id="notifFab" title="Notifications">🔔<span class="notif-badge" id="notifBadge" style="display:none;">0</span></button>
+
+<button class="wa-fab" id="waFab" title="Chat on WhatsApp">💬</button>
+<div class="wa-panel" id="waPanel">
+  <div class="wa-head">
+    <div class="avatar">KM</div>
+    <div class="info"><b data-i18n="wa_name">KMEFIC Assistant</b><span><span class="online"></span> <span data-i18n="wa_status">Typically replies instantly</span></span></div>
+    <button class="wa-close" id="waClose">×</button>
+  </div>
+  <div class="wa-body" id="waBody"></div>
+  <div class="wa-quick">
+    <button data-key="asset" data-i18n="svc_asset">Asset Management</button>
+    <button data-key="broker" data-i18n="svc_brokerage">Brokerage</button>
+    <button data-key="car" data-i18n="svc_cars">KMEFIC Cars</button>
+    <button data-key="career" data-i18n="nav_careers">Careers</button>
+    <button data-key="human" data-i18n="wa_human">Talk to a human</button>
+  </div>
+  <div class="wa-foot">
+    <input type="text" id="waInput" placeholder="Type a message...">
+    <button id="waSendBtn">➤</button>
+  </div>
+  <button class="wa-cta" id="waContinue" data-i18n="wa_continue">Continue on WhatsApp →</button>
+</div>
+
+<div class="review-toast" id="reviewToast">
+  <button class="review-close" id="reviewClose">×</button>
+  <div id="reviewFormWrap">
+    <h4 data-i18n="review_title">How's your experience?</h4>
+    <p data-i18n="review_prompt">Rate your visit to KMEFIC's website — it helps us improve.</p>
+    <div class="stars-input" id="starsInput">
+      <span data-v="1">★</span><span data-v="2">★</span><span data-v="3">★</span><span data-v="4">★</span><span data-v="5">★</span>
+    </div>
+    <textarea id="reviewComment" data-i18n-ph="review_placeholder" placeholder="Optional comment..."></textarea>
+    <div class="ract">
+      <button class="btn-cancel" id="reviewSkip" data-i18n="review_dismiss">Not now</button>
+      <button class="btn-login" id="reviewSubmit" data-i18n="review_submit">Submit</button>
+    </div>
+  </div>
+  <div id="reviewThanksWrap" class="review-thanks" style="display:none;" data-i18n="review_thanks">Thank you for your feedback! 🙏</div>
+</div>
+
+<div class="modal-overlay" id="notifModal">
+  <div class="modal-box notif-box">
+    <button class="modal-close" id="closeNotifModal">×</button>
+    <h3 data-i18n="notif_title">🔔 Notifications</h3>
+    <p class="hint" data-i18n="notif_hint">Live visits and visitor reviews recorded in this browser.</p>
+    <div class="notif-list" id="notifList"></div>
+    <div class="track-actions">
+      <button class="btn-cancel" id="btnClearNotif" data-i18n="notif_clear">Clear All</button>
+    </div>
+  </div>
+</div>
+
+<div class="modal-overlay" id="trackModal">
+  <div class="modal-box track-box">
+    <button class="modal-close" id="closeTrackModal">×</button>
+    <h3>📊 Business Tracking</h3>
+    <p class="hint">Visitor activity recorded in this browser. Client-side demo only — not a real multi-visitor analytics server.</p>
+    <div class="track-grid">
+      <div class="track-card"><div class="num" id="trkVisits">0</div><div class="lbl">Total Visits</div></div>
+      <div class="track-card"><div class="num" id="trkEvents">0</div><div class="lbl">Tracked Interactions</div></div>
+      <div class="track-card"><div class="num" id="trkFirst">—</div><div class="lbl">First Visit</div></div>
+      <div class="track-card"><div class="num" style="font-size:13px;" id="trkLast">—</div><div class="lbl">Last Visit</div></div>
+    </div>
+    <div class="track-bars" id="trkBars"></div>
+    <div class="track-actions">
+      <button class="btn-cancel" id="btnExportTrack">⬇ Export CSV</button>
+      <button class="btn-login" id="btnClearTrack" style="background:#c0392b;">Clear Data</button>
+    </div>
+  </div>
+</div>
+
+<div class="modal-overlay" id="infoModal">
+  <div class="modal-box" style="max-width:420px;">
+    <button class="modal-close" id="closeInfoModal">×</button>
+    <h3 id="infoModalTitle" style="margin-bottom:14px;"></h3>
+    <p class="hint" id="infoModalBody" style="font-size:13px;line-height:1.65;color:var(--text);margin-bottom:6px;"></p>
+    <div class="actions">
+      <button class="btn-cancel" id="infoCloseBtn" data-i18n="info_close">Close</button>
+      <button class="btn-login" id="infoGoBtn" data-i18n="info_view">View Section →</button>
+    </div>
+  </div>
+</div>
+
+<div class="modal-overlay" id="loginModal">
+  <div class="modal-box">
+    <button class="modal-close" id="closeModal">×</button>
+    <h3>Admin Portal Login</h3>
+    <p class="hint">Demo credentials — Username: <b>admin</b> &nbsp;Password: <b>KMEFIC@2026</b><br>Client-side demo only (no server / no real security).</p>
+    <label>Username</label>
+    <input type="text" id="inUser" autocomplete="off">
+    <label>Password</label>
+    <input type="password" id="inPass" autocomplete="off">
+    <div class="login-error" id="loginErr">Incorrect username or password.</div>
+    <div class="actions">
+      <button class="btn-cancel" id="cancelLogin">Cancel</button>
+      <button class="btn-login" id="submitLogin">Login</button>
+    </div>
+  </div>
+</div>
+
+<script>
+(function(){
+  // ================= TRANSLATIONS =================
+  const I18N = {
+    en: {
+      topbar_address: "P.O. Box 819, Safat 13009, Kuwait &nbsp;|&nbsp; Tel: (+965) 2225-5000",
+      nav_online: "Online Registration",
+      nav_about: "About Us", nav_services: "Our Services", nav_investor: "Investor Relations",
+      nav_media: "Media Center", nav_careers: "Careers", nav_contact: "Contact Us",
+      about_history: "Our History", about_board: "Board of Directors", about_committees: "Committees", about_exec: "Executive Management",
+      svc_asset: "Asset Management", svc_investment_funds: "Investment Funds", svc_al_rouyah: "Al Rouyah Fund", svc_al_huda: "Al Huda Islamic Fund",
+      svc_portfolio: "Portfolio Management", svc_market_maker: "Market Maker", svc_brokerage: "Brokerage", svc_awsat: "Awsat E-Trading", svc_cars: "KMEFIC Cars",
+      ir_quarterly: "Quarterly Financial Statements", ir_annual: "Annual Financial Reports", ir_disclosure: "Disclosure and Transparency",
+      ir_governance: "Corporate Governance", ir_gov_structure: "Governance Structure", ir_internal_control: "Internal Control",
+      ir_code_conduct: "Code of Conduct", ir_shareholders: "Shareholders", ir_whistle: "Whistle Blowing",
+      media_news: "KMEFIC News & Disclosures", media_funds_news: "Funds News & Disclosures", media_press: "Media News",
+      media_social: "Social Responsibilities", media_gallery: "Gallery",
+      careers_culture: "Our Culture", careers_training: "Training & Development", careers_kuwaitization: "Kuwaitization / Localization",
+      careers_comp: "Compensation & Benefits", careers_job: "Job Opening",
+      hero_kicker: "Numbers Speak for Themselves",
+      hero_h1: "Innovative investment products and services across the GCC and Middle East.",
+      hero_sub: "KMEFIC leads the region with superior trading and portfolio management technology, robust research, and a legacy of firsts in the market.",
+      hero_asof: "Figures as of 31 December 2025",
+      stat_assets: "Total Assets (KD)", stat_capital: "Share Capital (KD)", stat_equity: "Total Equity (KD)",
+      stat_footnote: "Sample figures for design preview",
+      help_title: "How can we help?", help_who_ph: "I am: — Please select —", help_who_ind: "an Individual", help_who_corp: "a Corporate",
+      help_what_ph: "Looking for: — Please select —", help_go: "Go", help_msg: "Please select both options above to continue.",
+      services_kicker: "What We Do", services_title: "Our Services",
+      svc1_num: "01 — Asset Management", svc1_p: "Serving the GCC and broader Middle East region. As a pioneering investment company that has generated many firsts in the market, KMEFIC leads the GCC region with superior trading and portfolio management technology, enabling it to leverage robust research to identify and capture dynamic investment opportunities.",
+      svc1_extra: "Our Asset Management division oversees investment funds, discretionary portfolio management, and market-making activities, serving both individual and institutional clients across the region with a disciplined, research-led approach.",
+      svc2_num: "02 — Brokerage", svc2_p: "KMEFIC provides brokerage services online and offline in Kuwait and various other markets using a single platform. Based in Kuwait, KMEFIC operates subsidiaries across five markets covering the Kuwait Stock Exchange, Dubai Financial Market, Abu Dhabi Securities Exchange, Muscat Securities Market, and more — via Awsat E-Trading.",
+      svc2_extra: "Awsat E-Trading gives clients a single dashboard to trade across regional exchanges, with real-time market data, order routing, and dedicated relationship support.",
+      svc3_num: "03 — KMEFIC Cars", svc3_p: "Established in 2021 as a subsidiary of KMEFIC, KMEFIC Cars has swiftly emerged as a leading car loans company, revolutionizing the automotive financing landscape — empowering individuals to realize their dream of owning a car. We have served over 200 clients and continue to grow.",
+      svc3_extra: "Flexible financing plans, fast approvals, and a dedicated advisory team make KMEFIC Cars a trusted partner for individuals across Kuwait looking to finance their next vehicle.",
+      btn_readmore: "Read More",
+      investor_kicker: "Transparency", investor_title: "Investor Relations",
+      investor_lead: "Quarterly and annual disclosures, governance structure, and shareholder information — everything investors need in one place.",
+      media_kicker: "Stay Informed", media_title: "Latest News",
+      news1_title: "Quarterly disclosure update", news1_extra: "KMEFIC has published its latest quarterly disclosure in line with regulatory requirements. Full statements are available to shareholders upon request.",
+      news2_title: "Al Rouyah Fund performance note", news2_extra: "An updated performance note for Al Rouyah Fund covering the latest reporting period is now available through investor channels.",
+      news3_title: "KMEFIC in the press", news3_extra: "Recent coverage highlights KMEFIC's continued growth across asset management, brokerage, and automotive financing.",
+      morenews_label: "More News",
+      gallery_kicker: "In Pictures", gallery_title: "KMEFIC Gallery",
+      gallery_cap2: "Brokerage & Awsat E-Trading", gallery_cap4: "Our Offices", gallery_cap5: "Our People", gallery_cap6: "KMEFIC Group",
+      gallery_source: "Images sourced from kmefic.com",
+      subs_kicker: "Group", subs_title: "Subsidiaries & Quick Links", subs_mefbc: "MEFBC",
+      careers_section_kicker: "Join Us", careers_section_title: "Careers at KMEFIC",
+      careers_lead: "We invest in our people through training, a strong Kuwaitization program, and competitive compensation — build your career with a regional market leader.",
+      foot_h_kmefic: "KMEFIC", foot_h_company: "Company", foot_h_services: "Services", foot_h_quicklinks: "Quick Links",
+      foot_address: "P.O. Box 819, Safat 13009, Kuwait<br>Tel: (+965) 2225-5000<br>customerservice@kmefic.com.kw",
+      foot_market_monitor: "Market Monitor", foot_copy: "KMEFIC © 2026. All rights reserved.",
+      wa_name: "KMEFIC Assistant", wa_status: "Typically replies instantly", wa_human: "Talk to a human", wa_continue: "Continue on WhatsApp →",
+      review_title: "How's your experience?", review_prompt: "Rate your visit to KMEFIC's website — it helps us improve.",
+      review_placeholder: "Optional comment...", review_dismiss: "Not now", review_submit: "Submit", review_thanks: "Thank you for your feedback! 🙏",
+      notif_title: "🔔 Notifications", notif_hint: "Live visits and visitor reviews recorded in this browser.", notif_clear: "Clear All",
+      notif_visit: "New visitor viewed the site", notif_review: "New review submitted",
+      info_close: "Close", info_view: "View Section →"
+    },
+    ar: {
+      topbar_address: "ص.ب 819، الصفاة 13009، الكويت &nbsp;|&nbsp; هاتف: 2225-5000 (965+)",
+      nav_online: "التسجيل الإلكتروني",
+      nav_about: "من نحن", nav_services: "خدماتنا", nav_investor: "علاقات المستثمرين",
+      nav_media: "المركز الإعلامي", nav_careers: "الوظائف", nav_contact: "اتصل بنا",
+      about_history: "تاريخنا", about_board: "مجلس الإدارة", about_committees: "اللجان", about_exec: "الإدارة التنفيذية",
+      svc_asset: "إدارة الأصول", svc_investment_funds: "صناديق الاستثمار", svc_al_rouyah: "صندوق الرؤية", svc_al_huda: "صندوق الهدى الإسلامي",
+      svc_portfolio: "إدارة المحافظ", svc_market_maker: "صانع السوق", svc_brokerage: "الوساطة", svc_awsat: "منصة أوسط للتداول", svc_cars: "كميفك للسيارات",
+      ir_quarterly: "البيانات المالية الفصلية", ir_annual: "التقارير المالية السنوية", ir_disclosure: "الإفصاح والشفافية",
+      ir_governance: "حوكمة الشركات", ir_gov_structure: "هيكل الحوكمة", ir_internal_control: "الرقابة الداخلية",
+      ir_code_conduct: "مدونة السلوك", ir_shareholders: "المساهمون", ir_whistle: "الإبلاغ عن المخالفات",
+      media_news: "أخبار وإفصاحات كميفك", media_funds_news: "أخبار وإفصاحات الصناديق", media_press: "أخبار إعلامية",
+      media_social: "المسؤولية الاجتماعية", media_gallery: "معرض الصور",
+      careers_culture: "ثقافتنا", careers_training: "التدريب والتطوير", careers_kuwaitization: "التكويت",
+      careers_comp: "التعويضات والمزايا", careers_job: "الوظائف الشاغرة",
+      hero_kicker: "الأرقام تتحدث عن نفسها",
+      hero_h1: "منتجات وخدمات استثمارية مبتكرة في دول الخليج والشرق الأوسط.",
+      hero_sub: "تقود كميفك المنطقة بتقنية متفوقة للتداول وإدارة المحافظ، وبحوث قوية، وإرث من الريادة في السوق.",
+      hero_asof: "الأرقام كما في 31 ديسمبر 2025",
+      stat_assets: "إجمالي الأصول (د.ك)", stat_capital: "رأس المال (د.ك)", stat_equity: "إجمالي حقوق الملكية (د.ك)",
+      stat_footnote: "أرقام توضيحية لغرض العرض فقط",
+      help_title: "كيف يمكننا مساعدتك؟", help_who_ph: "أنا: — الرجاء الاختيار —", help_who_ind: "فرد", help_who_corp: "شركة",
+      help_what_ph: "أبحث عن: — الرجاء الاختيار —", help_go: "ابدأ", help_msg: "الرجاء اختيار الخيارين أعلاه للمتابعة.",
+      services_kicker: "ماذا نقدم", services_title: "خدماتنا",
+      svc1_num: "01 — إدارة الأصول", svc1_p: "نخدم دول الخليج والشرق الأوسط. كشركة استثمارية رائدة حققت العديد من الإنجازات الأولى في السوق، تقود كميفك المنطقة بتقنية متفوقة للتداول وإدارة المحافظ، وبحوث قوية لاكتشاف الفرص الاستثمارية.",
+      svc1_extra: "يشرف قسم إدارة الأصول على صناديق الاستثمار وإدارة المحافظ وأنشطة صناعة السوق، ويخدم العملاء الأفراد والمؤسسات في المنطقة بأسلوب منضبط قائم على البحث.",
+      svc2_num: "02 — الوساطة", svc2_p: "تقدم كميفك خدمات الوساطة إلكترونياً وتقليدياً في الكويت وأسواق أخرى عبر منصة واحدة. تدير كميفك شركات تابعة في خمسة أسواق تشمل بورصة الكويت وسوق دبي المالي وسوق أبوظبي للأوراق المالية وسوق مسقط للأوراق المالية، عبر منصة أوسط للتداول.",
+      svc2_extra: "توفر منصة أوسط للتداول للعملاء لوحة تحكم واحدة للتداول عبر الأسواق الإقليمية، مع بيانات لحظية ودعم مخصص.",
+      svc3_num: "03 — كميفك للسيارات", svc3_p: "تأسست كميفك للسيارات في عام 2021 كشركة تابعة لكميفك، وبرزت بسرعة كشركة رائدة في تمويل السيارات، حيث خدمت أكثر من 200 عميل وتواصل نموها.",
+      svc3_extra: "خطط تمويل مرنة وموافقات سريعة وفريق استشاري متخصص يجعل كميفك للسيارات شريكاً موثوقاً لتمويل سيارتك القادمة.",
+      btn_readmore: "اقرأ المزيد",
+      investor_kicker: "الشفافية", investor_title: "علاقات المستثمرين",
+      investor_lead: "الإفصاحات الفصلية والسنوية، وهيكل الحوكمة، ومعلومات المساهمين — كل ما يحتاجه المستثمرون في مكان واحد.",
+      media_kicker: "ابق على اطلاع", media_title: "آخر الأخبار",
+      news1_title: "تحديث الإفصاح الفصلي", news1_extra: "نشرت كميفك آخر إفصاحاتها الفصلية وفقاً للمتطلبات التنظيمية.",
+      news2_title: "مذكرة أداء صندوق الرؤية", news2_extra: "مذكرة أداء محدثة لصندوق الرؤية تغطي آخر فترة تقرير متاحة الآن لقنوات المستثمرين.",
+      news3_title: "كميفك في الإعلام", news3_extra: "تسلط التغطية الأخيرة الضوء على نمو كميفك المستمر عبر إدارة الأصول والوساطة وتمويل السيارات.",
+      morenews_label: "المزيد من الأخبار",
+      gallery_kicker: "بالصور", gallery_title: "معرض صور كميفك",
+      gallery_cap2: "الوساطة ومنصة أوسط", gallery_cap4: "مكاتبنا", gallery_cap5: "فريقنا", gallery_cap6: "مجموعة كميفك",
+      gallery_source: "الصور من موقع kmefic.com",
+      subs_kicker: "المجموعة", subs_title: "الشركات التابعة والروابط السريعة", subs_mefbc: "MEFBC",
+      careers_section_kicker: "انضم إلينا", careers_section_title: "الوظائف في كميفك",
+      careers_lead: "نستثمر في موظفينا من خلال التدريب وبرنامج تكويت قوي وتعويضات تنافسية — اِبنِ مسيرتك المهنية مع رائد إقليمي.",
+      foot_h_kmefic: "كميفك", foot_h_company: "الشركة", foot_h_services: "الخدمات", foot_h_quicklinks: "روابط سريعة",
+      foot_address: "ص.ب 819، الصفاة 13009، الكويت<br>هاتف: 2225-5000 (965+)<br>customerservice@kmefic.com.kw",
+      foot_market_monitor: "مراقبة الأسواق", foot_copy: "كميفك © 2026. جميع الحقوق محفوظة.",
+      wa_name: "مساعد كميفك", wa_status: "نرد عادة بشكل فوري", wa_human: "التحدث مع موظف", wa_continue: "المتابعة عبر واتساب ←",
+      review_title: "كيف كانت تجربتك؟", review_prompt: "قيّم زيارتك لموقع كميفك — يساعدنا ذلك على التحسين.",
+      review_placeholder: "تعليق اختياري...", review_dismiss: "ليس الآن", review_submit: "إرسال", review_thanks: "شكراً لملاحظاتك! 🙏",
+      notif_title: "🔔 الإشعارات", notif_hint: "الزيارات وتقييمات الزوار المسجلة في هذا المتصفح.", notif_clear: "مسح الكل",
+      notif_visit: "زائر جديد شاهد الموقع", notif_review: "تقييم جديد تم إرساله",
+      info_close: "إغلاق", info_view: "عرض القسم ←"
+    }
+  };
+
+  const INFO_TEXT = {
+    en: {
+      about_history: "KMEFIC has been active in the Kuwaiti and regional capital markets for several decades, building a track record as one of the region's established investment houses.",
+      about_board: "Our Board of Directors provides strategic oversight and governance, drawing on decades of combined experience across banking, asset management, and regional capital markets.",
+      about_committees: "Board-level committees — including Audit, Risk, and Nomination & Remuneration — support governance oversight across the company's operations.",
+      about_exec: "Our Executive Management team leads day-to-day operations across Asset Management, Brokerage, and our subsidiaries, reporting to the Board of Directors.",
+      svc_investment_funds: "KMEFIC manages a range of investment funds spanning conventional and Shariah-compliant strategies, including Al Rouyah Fund and Al Huda Islamic Fund.",
+      svc_al_rouyah: "Al Rouyah Fund is one of KMEFIC's flagship investment funds, managed by our Asset Management team with a research-led, disciplined strategy.",
+      svc_al_huda: "Al Huda Islamic Fund offers a Shariah-compliant investment option managed under KMEFIC's Asset Management division.",
+      svc_portfolio: "Our discretionary Portfolio Management service tailors investment strategies to each client's risk profile and objectives.",
+      svc_market_maker: "KMEFIC acts as a market maker for select listed securities, helping support liquidity and orderly trading.",
+      svc_awsat: "Awsat E-Trading is KMEFIC's electronic trading platform, giving clients single-dashboard access to Kuwait and regional exchanges.",
+      ir_quarterly: "Quarterly Financial Statements are published in line with regulatory requirements and made available to shareholders and the public.",
+      ir_annual: "Our Annual Financial Reports provide a full-year view of KMEFIC's financial performance, audited and published each year.",
+      ir_disclosure: "KMEFIC is committed to transparent, timely disclosure practices in line with capital markets regulations.",
+      ir_governance: "Our Corporate Governance framework covers board structure, internal control, and shareholder rights.",
+      ir_gov_structure: "The Governance Structure outlines the roles of the Board, its committees, and Executive Management in overseeing the company.",
+      ir_internal_control: "KMEFIC maintains an internal control framework designed to safeguard assets and ensure reliable financial reporting.",
+      ir_code_conduct: "Our Code of Conduct sets out the ethical standards expected of employees, management, and board members.",
+      ir_shareholders: "Shareholder information includes ownership structure, rights, and channels for investor communication.",
+      ir_whistle: "Our Whistle Blowing policy provides a confidential channel for reporting concerns about misconduct or non-compliance.",
+      media_news: "KMEFIC News & Disclosures covers company announcements, regulatory disclosures, and corporate updates.",
+      media_funds_news: "Funds News & Disclosures covers performance updates and disclosures related to KMEFIC-managed funds.",
+      media_press: "Media News features press coverage and mentions of KMEFIC across regional and international outlets.",
+      media_social: "Our Social Responsibility initiatives reflect KMEFIC's commitment to community and sustainability across Kuwait.",
+      careers_culture: "Our Culture is built on collaboration, integrity, and a commitment to professional growth for every employee.",
+      careers_training: "Training & Development programs help employees build skills across finance, trading, and client service.",
+      careers_kuwaitization: "Our Kuwaitization program supports the development and advancement of Kuwaiti national talent within the company.",
+      careers_comp: "We offer competitive Compensation & Benefits packages aligned with regional market standards.",
+      careers_job: "Explore current Job Openings across KMEFIC and its subsidiaries — new opportunities are posted as they become available."
+    },
+    ar: {
+      about_history: "تعمل كميفك في أسواق المال الكويتية والإقليمية منذ عقود، مما رسخ مكانتها كأحد بيوت الاستثمار الراسخة في المنطقة.",
+      about_board: "يقدم مجلس الإدارة الإشراف الاستراتيجي والحوكمة، معتمداً على خبرة تراكمية واسعة في الخدمات المصرفية وإدارة الأصول وأسواق المال الإقليمية.",
+      about_committees: "تدعم لجان مجلس الإدارة -بما فيها لجنة التدقيق والمخاطر والترشيحات والمكافآت- الإشراف على حوكمة عمليات الشركة.",
+      about_exec: "تدير الإدارة التنفيذية العمليات اليومية عبر إدارة الأصول والوساطة والشركات التابعة، وترفع تقاريرها إلى مجلس الإدارة.",
+      svc_investment_funds: "تدير كميفك مجموعة من صناديق الاستثمار التقليدية والمتوافقة مع الشريعة، بما في ذلك صندوق الرؤية وصندوق الهدى الإسلامي.",
+      svc_al_rouyah: "صندوق الرؤية هو أحد صناديق كميفك الرائدة، تديره إدارة الأصول باستراتيجية منضبطة قائمة على البحث.",
+      svc_al_huda: "يقدم صندوق الهدى الإسلامي خياراً استثمارياً متوافقاً مع الشريعة الإسلامية تحت إشراف إدارة الأصول في كميفك.",
+      svc_portfolio: "تُصمم خدمة إدارة المحافظ الاستثمارية وفق ملف المخاطر وأهداف كل عميل.",
+      svc_market_maker: "تعمل كميفك كصانع سوق لأوراق مالية مدرجة مختارة، مما يدعم السيولة والتداول المنظم.",
+      svc_awsat: "منصة أوسط للتداول هي منصة كميفك الإلكترونية التي تمنح العملاء الوصول إلى الكويت والأسواق الإقليمية من لوحة تحكم واحدة.",
+      ir_quarterly: "تُنشر البيانات المالية الفصلية وفقاً للمتطلبات التنظيمية وتُتاح للمساهمين والجمهور.",
+      ir_annual: "تقدم التقارير المالية السنوية صورة كاملة عن الأداء المالي لكميفك بعد تدقيقها ونشرها سنوياً.",
+      ir_disclosure: "تلتزم كميفك بممارسات إفصاح شفافة وفي الوقت المناسب وفقاً لأنظمة أسواق المال.",
+      ir_governance: "يغطي إطار حوكمة الشركات هيكل مجلس الإدارة والرقابة الداخلية وحقوق المساهمين.",
+      ir_gov_structure: "يوضح هيكل الحوكمة أدوار مجلس الإدارة ولجانه والإدارة التنفيذية في الإشراف على الشركة.",
+      ir_internal_control: "تحافظ كميفك على إطار رقابة داخلية مصمم لحماية الأصول وضمان دقة التقارير المالية.",
+      ir_code_conduct: "تحدد مدونة السلوك المعايير الأخلاقية المتوقعة من الموظفين والإدارة وأعضاء مجلس الإدارة.",
+      ir_shareholders: "تشمل معلومات المساهمين هيكل الملكية والحقوق وقنوات التواصل مع المستثمرين.",
+      ir_whistle: "توفر سياسة الإبلاغ عن المخالفات قناة سرية للإبلاغ عن أي سلوك مخالف أو عدم امتثال.",
+      media_news: "تغطي أخبار وإفصاحات كميفك الإعلانات التنظيمية والتحديثات الخاصة بالشركة.",
+      media_funds_news: "تغطي أخبار وإفصاحات الصناديق تحديثات الأداء والإفصاحات المتعلقة بصناديق كميفك.",
+      media_press: "تسلط الأخبار الإعلامية الضوء على التغطية الصحفية لكميفك في وسائل الإعلام الإقليمية والدولية.",
+      media_social: "تعكس مبادرات المسؤولية الاجتماعية التزام كميفك تجاه المجتمع والاستدامة في الكويت.",
+      careers_culture: "تقوم ثقافتنا على التعاون والنزاهة والالتزام بالتطور المهني لكل موظف.",
+      careers_training: "تساعد برامج التدريب والتطوير الموظفين على بناء مهاراتهم في التمويل والتداول وخدمة العملاء.",
+      careers_kuwaitization: "يدعم برنامج التكويت تطوير وتقدم الكوادر الوطنية الكويتية داخل الشركة.",
+      careers_comp: "نقدم حزم تعويضات ومزايا تنافسية تتماشى مع معايير السوق الإقليمية.",
+      careers_job: "تصفح الوظائف الشاغرة الحالية في كميفك وشركاتها التابعة — تُنشر الفرص الجديدة أولاً بأول."
+    }
+  };
+  let currentLang = localStorage.getItem('kmefic_lang') || 'en';
+
+  function applyLang(lang){
+    currentLang = lang;
+    localStorage.setItem('kmefic_lang', lang);
+    document.documentElement.lang = lang;
+    document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
+    document.body.classList.toggle('lang-ar', lang === 'ar');
+    const dict = I18N[lang];
+    document.querySelectorAll('[data-i18n]').forEach(el=>{
+      const key = el.getAttribute('data-i18n');
+      if(dict[key] !== undefined) el.textContent = dict[key];
+    });
+    document.querySelectorAll('[data-i18n-html]').forEach(el=>{
+      const key = el.getAttribute('data-i18n-html');
+      if(dict[key] !== undefined) el.innerHTML = dict[key];
+    });
+    document.querySelectorAll('[data-i18n-ph]').forEach(el=>{
+      const key = el.getAttribute('data-i18n-ph');
+      if(dict[key] !== undefined) el.setAttribute('placeholder', dict[key]);
+    });
+    document.getElementById('langToggle').textContent = lang === 'ar' ? 'English' : 'العربية';
+  }
+  document.getElementById('langToggle').addEventListener('click', ()=>{
+    applyLang(currentLang === 'ar' ? 'en' : 'ar');
+    trackEvent('lang_switch_'+currentLang);
+  });
+  applyLang(currentLang);
+
+  // ---------- Preloader (with safety timeout) ----------
+  function hidePreloader(){ document.getElementById('preloader').classList.add('done'); }
+  window.addEventListener('load', () => setTimeout(hidePreloader, 300));
+  setTimeout(hidePreloader, 4000);
+
+  // ---------- Scroll progress + header shrink + back to top ----------
+  const header = document.getElementById('siteHeader');
+  const progress = document.getElementById('progress');
+  const toTop = document.getElementById('toTop');
+  window.addEventListener('scroll', () => {
+    const st = window.scrollY;
+    const max = document.body.scrollHeight - window.innerHeight;
+    progress.style.width = (max>0 ? st/max*100 : 0) + '%';
+    header.classList.toggle('shrink', st > 60);
+    toTop.classList.toggle('show', st > 500);
+  });
+  toTop.addEventListener('click', ()=>window.scrollTo({top:0,behavior:'smooth'}));
+
+  // ---------- Mobile menu ----------
+  const burger = document.getElementById('burger');
+  const mainnav = document.getElementById('mainnav');
+  burger.addEventListener('click', () => { burger.classList.toggle('open'); mainnav.classList.toggle('open'); });
+  function closeMobileNav(){ mainnav.classList.remove('open'); burger.classList.remove('open'); document.querySelectorAll('.mainnav > ul > li.open').forEach(li=>li.classList.remove('open')); }
+  document.querySelectorAll('.mainnav > ul > li').forEach(li=>{
+    const link = li.querySelector('a');
+    const dd = li.querySelector(':scope > .dropdown');
+    if(dd){
+      link.addEventListener('click', e=>{
+        if(window.innerWidth <= 1000){
+          e.preventDefault();
+          const wasOpen = li.classList.contains('open');
+          document.querySelectorAll('.mainnav > ul > li.open').forEach(other=>{ if(other!==li) other.classList.remove('open'); });
+          li.classList.toggle('open', !wasOpen);
+        }
+      });
+    } else {
+      link.addEventListener('click', closeMobileNav);
+    }
+  });
+
+  // ---------- Dropdown option info modal (makes every submenu option functional) ----------
+  const infoModal = document.getElementById('infoModal');
+  function showInfoModal(key, targetHref, labelText){
+    const dict = INFO_TEXT[currentLang] || INFO_TEXT.en;
+    document.getElementById('infoModalTitle').textContent = labelText || '';
+    document.getElementById('infoModalBody').textContent = dict[key] || '';
+    infoModal.classList.add('show');
+    document.getElementById('infoGoBtn').onclick = ()=>{
+      infoModal.classList.remove('show');
+      closeMobileNav();
+      const target = document.querySelector(targetHref);
+      if(target) target.scrollIntoView({behavior:'smooth', block:'start'});
+    };
+    trackEvent('info_'+key);
+  }
+  document.querySelectorAll('.dropdown a[data-i18n]').forEach(a=>{
+    const key = a.getAttribute('data-i18n');
+    if(INFO_TEXT.en[key]){
+      a.addEventListener('click', e=>{
+        e.preventDefault();
+        showInfoModal(key, a.getAttribute('href'), a.textContent);
+      });
+    }
+  });
+  document.getElementById('closeInfoModal').addEventListener('click', ()=>infoModal.classList.remove('show'));
+  document.getElementById('infoCloseBtn').addEventListener('click', ()=>infoModal.classList.remove('show'));
+  infoModal.addEventListener('click', (e)=>{ if(e.target===infoModal) infoModal.classList.remove('show'); });
+
+  // ---------- Scroll reveal ----------
+  const io = new IntersectionObserver((entries)=>{
+    entries.forEach(en=>{ if(en.isIntersecting){ en.target.classList.add('in'); io.unobserve(en.target); } });
+  }, {threshold:.15});
+  document.querySelectorAll('.reveal, .reveal-l, .reveal-r').forEach(el=>io.observe(el));
+
+  // ---------- Animated counters ----------
+  const co = new IntersectionObserver((entries)=>{
+    entries.forEach(en=>{
+      if(en.isIntersecting){
+        const el = en.target;
+        const target = +el.getAttribute('data-count');
+        const dur = 1800;
+        const start = performance.now();
+        function tick(now){
+          const p = Math.min((now-start)/dur, 1);
+          const eased = 1 - Math.pow(1-p, 3);
+          el.textContent = Math.floor(eased*target).toLocaleString();
+          if(p<1) requestAnimationFrame(tick);
+          else el.textContent = target.toLocaleString();
+        }
+        requestAnimationFrame(tick);
+        co.unobserve(el);
+      }
+    });
+  }, {threshold:.4});
+  document.querySelectorAll('[data-count]').forEach(el=>co.observe(el));
+
+  // ---------- Floating particles ----------
+  const pWrap = document.getElementById('particles');
+  for(let i=0;i<14;i++){
+    const s = document.createElement('span');
+    s.style.left = Math.random()*100+'%';
+    s.style.bottom = '-10px';
+    s.style.animationDuration = (10+Math.random()*10)+'s';
+    s.style.animationDelay = (Math.random()*10)+'s';
+    pWrap.appendChild(s);
+  }
+
+  // ---------- Read More / More News accordions ----------
+  document.querySelectorAll('.readmore, .newscard .more').forEach(btn=>{
+    btn.addEventListener('click', ()=>{
+      const id = btn.getAttribute('data-target');
+      const extra = document.getElementById(id);
+      if(!extra) return;
+      const open = extra.classList.toggle('open');
+      btn.classList.toggle('open', open);
+      const label = btn.querySelector('.rm-label');
+      if(label) label.textContent = open ? (currentLang==='ar' ? 'عرض أقل' : 'Show Less') : I18N[currentLang].btn_readmore;
+    });
+  });
+
+  // ---------- "How can we help" Go button ----------
+  const selWho = document.getElementById('selWho');
+  const selWhat = document.getElementById('selWhat');
+  const helpMsg = document.getElementById('helpMsg');
+  document.getElementById('btnGo').addEventListener('click', ()=>{
+    let ok = true;
+    [selWho, selWhat].forEach(s=>{
+      if(!s.value){ s.classList.add('err'); ok=false; setTimeout(()=>s.classList.remove('err'),400); }
+    });
+    if(!ok){ helpMsg.classList.add('show'); return; }
+    helpMsg.classList.remove('show');
+    const target = document.getElementById(selWhat.value);
+    if(target) target.scrollIntoView({behavior:'smooth', block:'start'});
+    trackEvent('help_go_'+selWho.value+'_'+selWhat.value);
+  });
+
+  // ---------- Gallery slider ----------
+  (function(){
+    const track = document.getElementById('sliderTrack');
+    const dotsWrap = document.getElementById('sliderDots');
+    if(!track) return;
+    const slides = track.children;
+    let idx = 0;
+    for(let i=0;i<slides.length;i++){
+      const d = document.createElement('button');
+      if(i===0) d.classList.add('active');
+      d.addEventListener('click', ()=>{ goTo(i); resetAutoplay(); });
+      dotsWrap.appendChild(d);
+    }
+    const progressBar = document.getElementById('sliderProgress');
+    function restartProgress(){
+      if(!progressBar) return;
+      progressBar.classList.remove('animate');
+      void progressBar.offsetWidth;
+      progressBar.classList.add('animate');
+    }
+    function update(){
+      track.style.transform = 'translateX(-' + (idx*100) + '%)';
+      [...slides].forEach((s,i)=>s.classList.toggle('active', i===idx));
+      [...dotsWrap.children].forEach((d,i)=>d.classList.toggle('active', i===idx));
+    }
+    function goTo(i){ idx = (i+slides.length)%slides.length; update(); }
+    document.getElementById('sliderPrev').addEventListener('click', ()=>{ goTo(idx-1); resetAutoplay(); });
+    document.getElementById('sliderNext').addEventListener('click', ()=>{ goTo(idx+1); resetAutoplay(); });
+    let auto = setInterval(()=>goTo(idx+1), 4500);
+    function resetAutoplay(){ clearInterval(auto); auto = setInterval(()=>goTo(idx+1), 4500); restartProgress(); }
+    const sliderEl = document.getElementById('gallerySlider');
+    sliderEl.addEventListener('mouseenter', ()=>clearInterval(auto));
+    sliderEl.addEventListener('mouseleave', resetAutoplay);
+    update();
+    restartProgress();
+    let startX = 0;
+    track.addEventListener('touchstart', e=>startX = e.touches[0].clientX, {passive:true});
+    track.addEventListener('touchend', e=>{
+      const dx = e.changedTouches[0].clientX - startX;
+      if(dx > 40){ goTo(idx-1); resetAutoplay(); }
+      else if(dx < -40){ goTo(idx+1); resetAutoplay(); }
+    });
+  })();
+
+  // ================= BUSINESS TRACKING + NOTIFICATIONS =================
+  const TRACK_KEY = 'kmefic_design1_tracking_v1';
+  function loadTrack(){
+    try{ return JSON.parse(localStorage.getItem(TRACK_KEY)) || {visits:0, events:{}, firstVisit:null, lastVisit:null, notifications:[]}; }
+    catch(e){ return {visits:0, events:{}, firstVisit:null, lastVisit:null, notifications:[]}; }
+  }
+  function saveTrack(t){ localStorage.setItem(TRACK_KEY, JSON.stringify(t)); }
+  let trackData = loadTrack();
+  if(!trackData.notifications) trackData.notifications = [];
+  if(!trackData.firstVisit) trackData.firstVisit = new Date().toISOString();
+  trackData.visits = (trackData.visits||0) + 1;
+  trackData.lastVisit = new Date().toISOString();
+  trackData.notifications.unshift({type:'visit', time:new Date().toISOString(), read:false});
+  trackData.notifications = trackData.notifications.slice(0,40);
+  saveTrack(trackData);
+
+  function trackEvent(name){
+    trackData.events[name] = (trackData.events[name]||0) + 1;
+    saveTrack(trackData);
+  }
+  const sectionIO = new IntersectionObserver((entries)=>{
+    entries.forEach(en=>{ if(en.isIntersecting){ trackEvent('view_'+en.target.id); } });
+  }, {threshold:.5});
+  ['about','services','investor','media','gallery','careers','contact'].forEach(id=>{
+    const el = document.getElementById(id);
+    if(el) sectionIO.observe(el);
+  });
+  document.querySelectorAll('.mainnav > ul > li > a').forEach(a=>{
+    a.addEventListener('click', ()=>trackEvent('nav_'+a.textContent.trim().toLowerCase().replace(/\s+/g,'_')));
+  });
+  document.querySelectorAll('.cta-btn').forEach(a=>a.addEventListener('click', ()=>trackEvent('online_registration_click')));
+
+  function renderDashboard(){
+    document.getElementById('trkVisits').textContent = trackData.visits;
+    document.getElementById('trkEvents').textContent = Object.values(trackData.events).reduce((a,b)=>a+b,0);
+    document.getElementById('trkFirst').textContent = trackData.firstVisit ? new Date(trackData.firstVisit).toLocaleDateString() : '—';
+    document.getElementById('trkLast').textContent = trackData.lastVisit ? new Date(trackData.lastVisit).toLocaleString() : '—';
+    const rows = Object.entries(trackData.events).sort((a,b)=>b[1]-a[1]).slice(0,8);
+    const max = rows.length ? rows[0][1] : 1;
+    const wrap = document.getElementById('trkBars');
+    wrap.innerHTML = rows.length ? rows.map(([k,v])=>
+      '<div class="track-bar-row"><div class="name">'+k.replace(/_/g,' ')+'</div><div class="track-bar-track"><div class="track-bar-fill" style="width:'+(v/max*100)+'%"></div></div><div class="count">'+v+'</div></div>'
+    ).join('') : '<p style="font-size:12px;color:var(--muted);">No activity recorded yet — interact with the site to generate data.</p>';
+  }
+  document.getElementById('btnTracking').addEventListener('click', ()=>{
+    renderDashboard();
+    document.getElementById('trackModal').classList.add('show');
+  });
+  document.getElementById('closeTrackModal').addEventListener('click', ()=>document.getElementById('trackModal').classList.remove('show'));
+  document.getElementById('trackModal').addEventListener('click', (e)=>{ if(e.target.id==='trackModal') document.getElementById('trackModal').classList.remove('show'); });
+  document.getElementById('btnExportTrack').addEventListener('click', ()=>{
+    let csv = 'event,count\n';
+    Object.entries(trackData.events).forEach(([k,v])=>csv += k+','+v+'\n');
+    const blob = new Blob([csv], {type:'text/csv'});
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = 'kmefic-tracking-export.csv';
+    a.click();
+  });
+  document.getElementById('btnClearTrack').addEventListener('click', ()=>{
+    if(confirm('Clear all tracking data? This cannot be undone.')){
+      trackData = {visits:0, events:{}, firstVisit:new Date().toISOString(), lastVisit:new Date().toISOString(), notifications:[]};
+      saveTrack(trackData);
+      renderDashboard();
+      renderNotifications();
+    }
+  });
+
+  // ---------- Notifications bell ----------
+  const notifBadge = document.getElementById('notifBadge');
+  function updateNotifBadge(){
+    const unread = trackData.notifications.filter(n=>!n.read).length;
+    notifBadge.style.display = unread > 0 ? 'flex' : 'none';
+    notifBadge.textContent = unread > 9 ? '9+' : unread;
+  }
+  function renderNotifications(){
+    const wrap = document.getElementById('notifList');
+    if(!trackData.notifications.length){
+      wrap.innerHTML = '<div class="notif-empty">No activity yet.</div>';
+      return;
+    }
+    wrap.innerHTML = trackData.notifications.map(n=>{
+      const time = new Date(n.time).toLocaleString();
+      if(n.type === 'review'){
+        return '<div class="notif-item"><div class="ic">⭐</div><div class="body2"><div class="title2">'+(I18N[currentLang].notif_review)+'</div><div class="stars">'+'★'.repeat(n.rating)+'☆'.repeat(5-n.rating)+'</div>'+(n.comment ? '<div class="desc">"'+n.comment+'"</div>' : '')+'<div class="time2">'+time+'</div></div></div>';
+      }
+      return '<div class="notif-item"><div class="ic">👁️</div><div class="body2"><div class="title2">'+(I18N[currentLang].notif_visit)+'</div><div class="time2">'+time+'</div></div></div>';
+    }).join('');
+  }
+  document.getElementById('notifFab').addEventListener('click', ()=>{
+    renderNotifications();
+    document.getElementById('notifModal').classList.add('show');
+    trackData.notifications.forEach(n=>n.read=true);
+    saveTrack(trackData);
+    updateNotifBadge();
+  });
+  document.getElementById('closeNotifModal').addEventListener('click', ()=>document.getElementById('notifModal').classList.remove('show'));
+  document.getElementById('notifModal').addEventListener('click', (e)=>{ if(e.target.id==='notifModal') document.getElementById('notifModal').classList.remove('show'); });
+  document.getElementById('btnClearNotif').addEventListener('click', ()=>{
+    trackData.notifications = [];
+    saveTrack(trackData);
+    renderNotifications();
+    updateNotifBadge();
+  });
+  updateNotifBadge();
+
+  // ---------- Review popup ----------
+  const reviewToast = document.getElementById('reviewToast');
+  const REVIEW_SHOWN_KEY = 'kmefic_review_shown_session';
+  let selectedStars = 0;
+  document.querySelectorAll('#starsInput span').forEach(s=>{
+    s.addEventListener('click', ()=>{
+      selectedStars = +s.getAttribute('data-v');
+      document.querySelectorAll('#starsInput span').forEach(x=>x.classList.toggle('active', +x.getAttribute('data-v') <= selectedStars));
+    });
+  });
+  function showReview(){
+    if(sessionStorage.getItem(REVIEW_SHOWN_KEY)) return;
+    sessionStorage.setItem(REVIEW_SHOWN_KEY, '1');
+    reviewToast.classList.add('show');
+  }
+  setTimeout(showReview, 25000);
+  window.addEventListener('scroll', function scrollTrigger(){
+    if(window.scrollY > document.body.scrollHeight * 0.5){ showReview(); window.removeEventListener('scroll', scrollTrigger); }
+  });
+  document.getElementById('reviewClose').addEventListener('click', ()=>reviewToast.classList.remove('show'));
+  document.getElementById('reviewSkip').addEventListener('click', ()=>{ reviewToast.classList.remove('show'); trackEvent('review_dismissed'); });
+  document.getElementById('reviewSubmit').addEventListener('click', ()=>{
+    if(selectedStars === 0){ document.getElementById('starsInput').style.animation='shake .4s'; setTimeout(()=>document.getElementById('starsInput').style.animation='',400); return; }
+    const comment = document.getElementById('reviewComment').value.trim();
+    trackData.notifications.unshift({type:'review', rating:selectedStars, comment, time:new Date().toISOString(), read:false});
+    trackData.notifications = trackData.notifications.slice(0,40);
+    saveTrack(trackData);
+    trackEvent('review_submitted_'+selectedStars+'_stars');
+    updateNotifBadge();
+    document.getElementById('reviewFormWrap').style.display = 'none';
+    document.getElementById('reviewThanksWrap').style.display = 'block';
+    setTimeout(()=>reviewToast.classList.remove('show'), 2200);
+  });
+
+  // ================= WHATSAPP VIRTUAL ASSISTANT =================
+  const WA_NUMBER = '96566648706';
+  const waPanel = document.getElementById('waPanel');
+  const waBody = document.getElementById('waBody');
+  const waFabBtn = document.getElementById('waFab');
+  function waTime(){ return new Date().toLocaleTimeString([], {hour:'2-digit',minute:'2-digit'}); }
+  function waAddMsg(text, who){
+    const m = document.createElement('div');
+    m.className = 'wa-msg ' + who;
+    m.innerHTML = text + '<span class="time">'+waTime()+'</span>';
+    waBody.appendChild(m);
+    waBody.scrollTop = waBody.scrollHeight;
+  }
+  function waTyping(cb){
+    const t = document.createElement('div');
+    t.className = 'wa-typing';
+    t.innerHTML = '<span></span><span></span><span></span>';
+    waBody.appendChild(t);
+    waBody.scrollTop = waBody.scrollHeight;
+    setTimeout(()=>{ t.remove(); cb(); }, 800 + Math.random()*500);
+  }
+  const WA_REPLIES = [
+    {k:['asset','fund','portfolio','invest'], r:"Our Asset Management team manages investment funds and discretionary portfolios for individuals and institutions. Continue on WhatsApp to speak with an advisor."},
+    {k:['broker','trade','awsat','stock'], r:"KMEFIC Brokerage / Awsat E-Trading gives you access to Kuwait, GCC, US, London, Istanbul and Egypt markets from one platform. Want to continue this chat on WhatsApp?"},
+    {k:['car','loan','vehicle'], r:"KMEFIC Cars offers flexible Lease-to-Own car financing. Continue on WhatsApp and our team will send you a quick quote."},
+    {k:['career','job','hiring','vacan'], r:"We're always looking for great talent! I can connect you to HR on WhatsApp, or check the Careers section above."},
+    {k:['hour','open','time','location','address','branch'], r:"We're at P.O. Box 819, Safat 13009, Kuwait. Tel: (+965) 2225-5000, Sunday–Thursday during business hours."},
+    {k:['human','agent','representative','person','talk'], r:"Sure — tap 'Continue on WhatsApp' below and our team will take it from here."},
+    {k:['hi','hello','hey','salam'], r:"Hello! 👋 I'm the KMEFIC Virtual Assistant. Ask me about Asset Management, Brokerage, KMEFIC Cars, or Careers — or continue on WhatsApp for a live agent."}
+  ];
+  function waRespond(text){
+    const lower = text.toLowerCase();
+    let reply = "Thanks for your message! For a detailed answer, tap 'Continue on WhatsApp' and our team will reply shortly.";
+    for(const item of WA_REPLIES){ if(item.k.some(k=>lower.includes(k))){ reply = item.r; break; } }
+    waTyping(()=>waAddMsg(reply, 'bot'));
+  }
+  let waOpened = false;
+  function waOpen(){
+    waPanel.classList.add('show');
+    if(!waOpened){
+      waOpened = true;
+      waTyping(()=>waAddMsg("Hello! 👋 I'm the <b>KMEFIC Virtual Assistant</b>. Ask me about Asset Management, Brokerage, KMEFIC Cars, or Careers.", 'bot'));
+      trackEvent('whatsapp_open');
+    }
+  }
+  waFabBtn.addEventListener('click', waOpen);
+  document.getElementById('waClose').addEventListener('click', ()=>waPanel.classList.remove('show'));
+  document.querySelectorAll('.wa-quick button').forEach(btn=>{
+    btn.addEventListener('click', ()=>{
+      waOpen();
+      const q = btn.textContent;
+      waAddMsg(q, 'user');
+      waRespond(btn.getAttribute('data-key'));
+      trackEvent('whatsapp_quickreply_'+btn.getAttribute('data-key'));
+    });
+  });
+  const waInput = document.getElementById('waInput');
+  function waSend(){
+    const v = waInput.value.trim();
+    if(!v) return;
+    waAddMsg(v, 'user');
+    waInput.value = '';
+    waRespond(v);
+    trackEvent('whatsapp_message_sent');
+  }
+  document.getElementById('waSendBtn').addEventListener('click', waSend);
+  waInput.addEventListener('keydown', e=>{ if(e.key==='Enter') waSend(); });
+  document.getElementById('waContinue').addEventListener('click', ()=>{
+    const userMsgs = waBody.querySelectorAll('.wa-msg.user');
+    const lastUser = userMsgs.length ? userMsgs[userMsgs.length-1] : null;
+    const msg = lastUser ? lastUser.textContent.replace(/\d{1,2}:\d{2}\s?(AM|PM)?$/i,'').trim() : "Hello KMEFIC, I'd like more information.";
+    const url = 'https://wa.me/'+WA_NUMBER+'?text='+encodeURIComponent(msg);
+    window.open(url, '_blank');
+    trackEvent('whatsapp_handoff');
+  });
+
+  // ================= ADMIN PORTAL =================
+  const ADMIN_USER = 'admin';
+  const ADMIN_PASS = 'KMEFIC@2026';
+
+  const modal = document.getElementById('loginModal');
+  const openModal = ()=>{ modal.classList.add('show'); document.getElementById('inUser').focus(); };
+  const closeModalFn = ()=>{ modal.classList.remove('show'); document.getElementById('loginErr').classList.remove('show'); document.getElementById('inUser').value=''; document.getElementById('inPass').value=''; };
+
+  document.getElementById('adminFab').addEventListener('click', openModal);
+  document.getElementById('adminTrigger').addEventListener('click', openModal);
+  document.getElementById('closeModal').addEventListener('click', closeModalFn);
+  document.getElementById('cancelLogin').addEventListener('click', closeModalFn);
+  modal.addEventListener('click', (e)=>{ if(e.target === modal) closeModalFn(); });
+  document.addEventListener('keydown', (e)=>{ if(e.key === 'Escape' && modal.classList.contains('show')) closeModalFn(); });
+
+  function doLogin(){
+    const u = document.getElementById('inUser').value.trim();
+    const p = document.getElementById('inPass').value;
+    if(u === ADMIN_USER && p === ADMIN_PASS){
+      closeModalFn();
+      enterAdminMode();
+      trackEvent('admin_login_success');
+    } else {
+      document.getElementById('loginErr').classList.add('show');
+      trackEvent('admin_login_failed');
+    }
+  }
+  document.getElementById('submitLogin').addEventListener('click', doLogin);
+  document.getElementById('inPass').addEventListener('keydown', e=>{ if(e.key==='Enter') doLogin(); });
+
+  function enterAdminMode(){
+    document.body.classList.add('admin-active','edit-mode');
+    document.getElementById('adminBar').classList.add('show');
+    document.querySelectorAll('.editable').forEach(el=>el.setAttribute('contenteditable','true'));
+  }
+  function exitAdminMode(){
+    document.body.classList.remove('admin-active','edit-mode');
+    document.getElementById('adminBar').classList.remove('show');
+    document.querySelectorAll('.editable').forEach(el=>el.setAttribute('contenteditable','false'));
+  }
+  document.getElementById('btnLogout').addEventListener('click', exitAdminMode);
+
+  function saveEdits(){
+    const data = { texts:{}, blocks:{} };
+    document.querySelectorAll('[data-edit-id]').forEach(el=>{
+      data.texts[el.getAttribute('data-edit-id')] = el.innerHTML;
+    });
+    document.querySelectorAll('[id$="-extra"]').forEach(container=>{
+      data.blocks[container.id] = container.innerHTML;
+    });
+    localStorage.setItem('kmefic_design1_edits_v1', JSON.stringify(data));
+    const btn = document.getElementById('btnSave');
+    const old = btn.textContent;
+    btn.textContent = '✓ Saved';
+    setTimeout(()=>btn.textContent = old, 1500);
+  }
+  document.getElementById('btnSave').addEventListener('click', saveEdits);
+
+  document.getElementById('btnReset').addEventListener('click', ()=>{
+    if(confirm('Reset all edits back to the original default content? This cannot be undone.')){
+      localStorage.removeItem('kmefic_design1_edits_v1');
+      location.reload();
+    }
+  });
+
+  (function loadEdits(){
+    const raw = localStorage.getItem('kmefic_design1_edits_v1');
+    if(!raw) return;
+    try{
+      const data = JSON.parse(raw);
+      Object.keys(data.texts||{}).forEach(id=>{
+        const el = document.querySelector('[data-edit-id="'+id+'"]');
+        if(el) el.innerHTML = data.texts[id];
+      });
+      Object.keys(data.blocks||{}).forEach(id=>{
+        const el = document.getElementById(id);
+        if(el) el.innerHTML = data.blocks[id];
+      });
+    }catch(e){ console.warn('Could not load saved edits', e); }
+  })();
+
+  document.querySelectorAll('.add-text-btn').forEach(btn=>{
+    btn.addEventListener('click', ()=>{
+      const target = document.getElementById(btn.getAttribute('data-add-target'));
+      if(!target) return;
+      const p = document.createElement('p');
+      p.className = 'editable';
+      p.setAttribute('contenteditable','true');
+      p.style.marginTop = '14px';
+      p.style.color = 'var(--muted)';
+      p.style.fontSize = '14.5px';
+      p.textContent = 'New text block — click here to edit this content.';
+      target.appendChild(p);
+      p.focus();
+    });
+  });
+})();
+</script>
+
+</body>
+</html>
